@@ -1,0 +1,108 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as SkeletonStories from "./skeleton.stories";
+import skeletonSource from "../../../../../packages/ui/src/components/skeleton.tsx?raw";
+
+<Meta of={SkeletonStories} />
+
+<Title />
+<Subtitle>
+  An animated loading placeholder that matches the shape of incoming content.
+</Subtitle>
+
+<Description>
+  Use <code>Skeleton</code> to reduce perceived load time by showing the shape
+  of content while data is fetching. Compose multiple skeletons to mirror your
+  actual layout—avatar + name for user rows, wide rectangles for card bodies,
+  table rows for transaction lists.
+</Description>
+
+<Canvas of={SkeletonStories.Basic} />
+
+## Installation
+
+```tsx
+import { Skeleton } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Mirror the shape of your loaded content
+<div className="flex items-center gap-3">
+  <Skeleton className="h-10 w-10 rounded-full" />
+  <div className="space-y-2">
+    <Skeleton className="h-4 w-32" />
+    <Skeleton className="h-4 w-24" />
+  </div>
+</div>
+```
+
+## Quick start
+
+<Canvas of={SkeletonStories.Basic} />
+
+## How it works
+
+- <code>Skeleton</code> is a <code>div</code> with a pulse animation applied via
+  Tailwind's <code>animate-pulse</code>.
+- Size it with width/height classes to match your loaded content exactly.
+- Use <code>rounded-full</code> for avatars, <code>rounded-md</code> for buttons/cards.
+- Compose multiple skeletons to reproduce full layout sections.
+
+## Accessibility
+
+- Wrap skeleton groups in a container with <code>aria-busy="true"</code> so screen readers know content is loading.
+- Add an <code>aria-label="Loading transactions"</code> or a visually hidden status message for assistive technology.
+
+## Recipe: transaction table skeleton
+
+<Source
+  language="tsx"
+  code={`import { Skeleton } from "@origen-kit/ui"
+
+export function TransactionTableSkeleton({ rows = 5 }: { rows?: number }) {
+  return (
+    <div aria-busy="true" aria-label="Loading transactions" className="space-y-2">
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={i} className="flex items-center gap-4 rounded-md border px-4 py-3">
+          <Skeleton className="h-8 w-8 rounded-full flex-none" />
+          <div className="space-y-1 flex-1">
+            <Skeleton className="h-3.5 w-32" />
+            <Skeleton className="h-3 w-20" />
+          </div>
+          <Skeleton className="h-5 w-16 rounded-full" />
+          <Skeleton className="h-4 w-20" />
+        </div>
+      ))}
+    </div>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Skeleton</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={skeletonSource} />
+  </div>
+</details>

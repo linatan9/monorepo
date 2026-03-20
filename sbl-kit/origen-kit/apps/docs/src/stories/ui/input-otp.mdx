@@ -1,0 +1,96 @@
+import {
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as InputOtpStories from "./input-otp.stories";
+import inputOtpSource from "../../../../../packages/ui/src/components/input-otp.tsx?raw";
+
+<Meta of={InputOtpStories} />
+
+<Title />
+<Subtitle>
+  One-time password input built on <code>input-otp</code>.
+</Subtitle>
+
+<Description>
+  Use <code>InputOTP</code> for verification codes (SMS/email/authenticator).
+  Prefer a controlled value so you can validate, submit, and handle error states
+  at the form level.
+</Description>
+
+## Quick start
+
+<Primary />
+
+## How it works
+
+- <code>InputOTP</code> renders the actual input behavior (caret, keyboard
+  handling, paste).
+- <code>InputOTPGroup</code>/<code>InputOTPSlot</code> are presentation wrappers
+  for segment-style UI.
+- <code>InputOTPSeparator</code> is optional (e.g., 3-3 grouping).
+
+## Accessibility
+
+- Provide a clear label via a visible label or <code>aria-label</code>.
+- Do not rely on placeholders alone.
+- Consider announcing errors near the OTP field (e.g., via <code>FormMessage</code>).
+
+## Recipe: controlled OTP value
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@origen-kit/ui"
+
+export function OtpField() {
+  const [value, setValue] = React.useState("")
+
+return (
+
+<div className="grid gap-3">
+<div className="text-sm text-muted-foreground">
+Current value: <span className="font-mono text-foreground">{value || "—"}</span>
+</div>
+<InputOTP value={value} onChange={setValue} maxLength={6} aria-label="One-time password">
+<InputOTPGroup>
+<InputOTPSlot index={0} />
+<InputOTPSlot index={1} />
+<InputOTPSlot index={2} />
+</InputOTPGroup>
+<InputOTPSeparator />
+<InputOTPGroup>
+<InputOTPSlot index={3} />
+<InputOTPSlot index={4} />
+<InputOTPSlot index={5} />
+</InputOTPGroup>
+</InputOTP>
+</div>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>InputOTP</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={inputOtpSource} />
+  </div>
+</details>

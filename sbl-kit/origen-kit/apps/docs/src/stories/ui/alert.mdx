@@ -1,0 +1,144 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as AlertStories from "./alert.stories";
+import alertSource from "../../../../../packages/ui/src/components/alert.tsx?raw";
+
+<Meta of={AlertStories} />
+
+<Title />
+<Subtitle>
+  An inline feedback banner for informational, warning, and error messages.
+</Subtitle>
+
+<Description>
+  Use <code>Alert</code> for persistent, page-level feedback that doesn't
+  interrupt the user's flow—identity verification status, transfer restrictions,
+  scheduled maintenance notices, and inline form errors. For transient
+  notifications (successful saves, background operations), use
+  <code>Toast</code> instead.
+</Description>
+
+<Canvas of={AlertStories.Default} />
+
+## Installation
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+import { Info } from "lucide-react"
+
+<Alert>
+  <Info className="h-4 w-4" />
+  <AlertTitle>Heads up</AlertTitle>
+  <AlertDescription>Your account is under review.</AlertDescription>
+</Alert>
+
+<Alert variant="destructive">
+  <AlertCircle className="h-4 w-4" />
+  <AlertTitle>Transfer failed</AlertTitle>
+  <AlertDescription>Please check your balance and try again.</AlertDescription>
+</Alert>
+```
+
+## Quick start
+
+<Canvas of={AlertStories.Default} />
+
+## How it works
+
+- <code>Alert</code> renders a <code>div</code> with <code>role="alert"</code>
+  so screen readers announce it.
+- Place an icon as the first child—it is positioned with CSS grid into the top-left cell.
+- <code>AlertTitle</code> is a bold heading rendered as <code>h5</code>.
+- <code>AlertDescription</code> is the body text. Both are optional.
+- The <code>variant</code> prop switches between neutral and destructive (red) styling.
+
+## Variants
+
+- **`default`** — muted border, standard foreground. For informational and warning messages.
+- **`destructive`** — red border and text. For errors and critical failures.
+
+## Custom severity colors
+
+The two built-in variants cover most cases. For success and warning alerts, extend via <code>className</code>:
+
+```tsx
+// Success
+<Alert className="border-green-500 text-green-700 [&>svg]:text-green-700">
+  <CheckCircle2 className="h-4 w-4" />
+  <AlertTitle>Transfer submitted</AlertTitle>
+</Alert>
+
+// Warning
+<Alert className="border-yellow-500 text-yellow-700 [&>svg]:text-yellow-700">
+  <AlertTriangle className="h-4 w-4" />
+  <AlertTitle>Daily limit approaching</AlertTitle>
+</Alert>
+```
+
+## Accessibility
+
+- <code>role="alert"</code> is already set—screen readers announce the content
+  as soon as it appears in the DOM.
+- For non-urgent messages, add <code>role="status"</code> via <code>className</code> override so readers wait for a pause.
+- Always pair color with text so color-blind users aren't excluded.
+
+## Recipe: KYC verification banner
+
+<Source
+  language="tsx"
+  code={`import { Alert, AlertDescription, AlertTitle } from "@origen-kit/ui"
+import { Info } from "lucide-react"
+
+type VerificationStatus = "pending" | "rejected" | "approved"
+
+export function VerificationBanner({ status }: { status: VerificationStatus }) {
+  if (status === "approved") return null
+
+return (
+
+<Alert variant={status === "rejected" ? "destructive" : "default"}>
+<Info className="h-4 w-4" />
+<AlertTitle>
+{status === "pending" ? "Verification in progress" : "Verification failed"}
+</AlertTitle>
+<AlertDescription>
+{status === "pending"
+? "Your identity is being reviewed. Transfers are limited until verification is complete."
+: "We could not verify your identity. Please re-submit your documents or contact support."}
+</AlertDescription>
+</Alert>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Alert</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={alertSource} />
+  </div>
+</details>

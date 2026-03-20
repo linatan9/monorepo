@@ -1,0 +1,128 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as PopoverStories from "./popover.stories";
+import popoverSource from "../../../../../packages/ui/src/components/popover.tsx?raw";
+
+<Meta of={PopoverStories} />
+
+<Title />
+<Subtitle>
+  A floating content panel anchored to a trigger, built on Radix UI Popover.
+</Subtitle>
+
+<Description>
+  Use <code>Popover</code> for contextual UI that is too rich for a{" "}
+  <code>Tooltip</code> but doesn't need the blocking behaviour of a{" "}
+  <code>Dialog</code>—filter panels, inline pickers, quick-edit forms, and
+  account detail previews. Dismisses on outside click or Escape.
+</Description>
+
+<Canvas of={PopoverStories.Basic} />
+
+## Installation
+
+```tsx
+import { Popover, PopoverContent, PopoverTrigger } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Filters</Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-72">{/* Any content */}</PopoverContent>
+</Popover>
+```
+
+## Quick start
+
+<Canvas of={PopoverStories.Basic} />
+
+## How it works
+
+- <code>PopoverTrigger</code> is the element that opens the popover. Use
+  <code>asChild</code> to forward onto your own button.
+- <code>PopoverContent</code> is the floating panel. It is portal-rendered and
+  positioned automatically.
+- <code>side</code> prop controls placement: <code>"top"</code>,
+  <code>"bottom"</code> (default), <code>"left"</code>, <code>"right"</code>.
+- <code>align</code> prop controls alignment: <code>"start"</code>,
+  <code>"center"</code> (default), <code>"end"</code>.
+- For controlled usage, pass <code>open</code> / <code>onOpenChange</code> to <code>Popover</code>.
+
+## Accessibility
+
+- Focus moves into <code>PopoverContent</code> when it opens.
+- <kbd>Escape</kbd> closes the popover and returns focus to the trigger.
+- Add <code>aria-label</code> to the trigger button when it is icon-only.
+
+## Recipe: transaction filter popover
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { Button, Input, Label, Popover, PopoverContent, PopoverTrigger } from "@origen-kit/ui"
+import { SlidersHorizontal } from "lucide-react"
+
+export function TransactionFilterPopover() {
+  const [min, setMin] = React.useState("")
+  const [max, setMax] = React.useState("")
+
+return (
+
+<Popover>
+<PopoverTrigger asChild>
+<Button variant="outline" size="sm">
+<SlidersHorizontal className="mr-2 h-4 w-4" />
+Filters
+</Button>
+</PopoverTrigger>
+<PopoverContent className="w-72">
+<div className="space-y-4">
+<p className="text-sm font-medium">Filter transactions</p>
+<div className="grid grid-cols-2 gap-3">
+<div className="space-y-1.5">
+<Label htmlFor="min">Min amount</Label>
+<Input id="min" placeholder="$0" value={min} onChange={(e) => setMin(e.target.value)} />
+</div>
+<div className="space-y-1.5">
+<Label htmlFor="max">Max amount</Label>
+<Input id="max" placeholder="Any" value={max} onChange={(e) => setMax(e.target.value)} />
+</div>
+</div>
+<Button size="sm" className="w-full">Apply</Button>
+</div>
+</PopoverContent>
+</Popover>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Popover</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={popoverSource} />
+  </div>
+</details>

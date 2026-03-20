@@ -1,0 +1,170 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as NavigationMenuStories from "./navigation-menu.stories";
+import navigationMenuSource from "../../../../../packages/ui/src/components/navigation-menu.tsx?raw";
+
+<Meta of={NavigationMenuStories} />
+
+<Title />
+<Subtitle>
+  A horizontal top-level navigation with flyout submenus, built on Radix UI
+  NavigationMenu.
+</Subtitle>
+
+<Description>
+  Use <code>NavigationMenu</code> for app-level navigation bars that need flyout
+  panels—product sections with sub-links, account categories, and feature menus.
+  For simpler horizontal nav without submenus, use a row of styled links or tabs
+  instead.
+</Description>
+
+<Canvas of={NavigationMenuStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Payments</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <div className="grid w-64 gap-1 p-4">
+          <NavigationMenuLink asChild>
+            <a
+              href="/send"
+              className="hover:bg-accent block rounded-md p-2 text-sm"
+            >
+              Send money
+            </a>
+          </NavigationMenuLink>
+        </div>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink asChild>
+        <a
+          href="/reports"
+          className="hover:bg-accent block rounded-md px-4 py-2 text-sm"
+        >
+          Reports
+        </a>
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+## Quick start
+
+<Canvas of={NavigationMenuStories.Basic} />
+
+## How it works
+
+- <code>NavigationMenuList</code> is the horizontal row of top-level items.
+- Items with submenus use <code>NavigationMenuTrigger</code> + <code>NavigationMenuContent</code>.
+- Items without submenus use <code>NavigationMenuLink</code> directly.
+- Use <code>asChild</code> on <code>NavigationMenuLink</code> to forward onto your router's link component.
+- The active trigger gets <code>data-active</code> for styling the current section.
+
+## Accessibility
+
+- Arrow keys navigate between top-level items; <kbd>Enter</kbd> or <kbd>Space</kbd> opens a submenu.
+- <kbd>Escape</kbd> closes the open submenu and returns focus to the trigger.
+- Each link should have a clear text label—avoid icon-only nav items without accessible labels.
+
+## Recipe: app navigation bar
+
+<Source
+  language="tsx"
+  code={`import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@origen-kit/ui"
+
+const NAV = [
+{
+label: "Payments",
+items: [
+{ href: "/send", label: "Send money", desc: "Transfer to any account" },
+{ href: "/request", label: "Request money", desc: "Get paid by others" },
+],
+},
+{
+label: "Accounts",
+items: [
+{ href: "/checking", label: "Checking", desc: "Daily spending account" },
+{ href: "/savings", label: "Savings", desc: "High-yield savings" },
+],
+},
+]
+
+export function AppNav() {
+  return (
+    <NavigationMenu>
+      <NavigationMenuList>
+        {NAV.map((section) => (
+          <NavigationMenuItem key={section.label}>
+            <NavigationMenuTrigger>{section.label}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <div className="grid gap-1 p-4 w-64">
+                {section.items.map((item) => (
+                  <NavigationMenuLink key={item.href} asChild>
+                    <a href={item.href} className="rounded-md p-2 hover:bg-accent block">
+                      <div className="text-sm font-medium">{item.label}</div>
+                      <div className="text-xs text-muted-foreground">{item.desc}</div>
+                    </a>
+                  </NavigationMenuLink>
+                ))}
+              </div>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        ))}
+      </NavigationMenuList>
+    </NavigationMenu>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>NavigationMenu</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={navigationMenuSource} />
+  </div>
+</details>

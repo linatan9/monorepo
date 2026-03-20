@@ -1,0 +1,118 @@
+import {
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as DrawerStories from "./drawer.stories";
+import drawerSource from "../../../../../packages/ui/src/components/drawer.tsx?raw";
+
+<Meta of={DrawerStories} />
+
+<Title />
+<Subtitle>
+  Mobile-first drawer (bottom sheet) built on <code>vaul</code>.
+</Subtitle>
+
+<Description>
+  Use <code>Drawer</code> for temporary surfaces that slide from the bottom
+  (mobile) or act as a lightweight overlay. For complex workflows, prefer{" "}
+  <code>Dialog</code> (or a dedicated route) to avoid deep focus traps and long
+  scrollable sheets.
+</Description>
+
+## Quick start
+
+<Primary />
+
+## How it works
+
+- <code>DrawerTrigger</code> opens the drawer.
+- <code>DrawerContent</code> contains the surface and automatically includes the
+  overlay.
+- Use <code>DrawerClose</code> to close from action buttons.
+- Use <code>DrawerHeader</code>/<code>DrawerFooter</code> for consistent layout.
+
+## Accessibility
+
+Drawers are overlays. Ensure:
+
+- The trigger has a clear label.
+- Actions are reachable and have clear names (“Cancel”, “Confirm”).
+- Avoid putting huge, multi-step forms in a drawer—use a dialog or page.
+
+## Recipe: confirm action flow
+
+<Source
+  language="tsx"
+  code={`import {
+  Button,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  Input,
+  Label,
+} from "@origen-kit/ui"
+
+export function TransferDrawer() {
+  return (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button>Review transfer</Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Transfer details</DrawerTitle>
+          <DrawerDescription>Review and confirm before submitting.</DrawerDescription>
+        </DrawerHeader>
+        <div className="grid gap-4 p-4 pt-0">
+          <div className="grid gap-2">
+            <Label htmlFor="amount">Amount</Label>
+            <Input id="amount" placeholder="$0.00" />
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="memo">Memo</Label>
+            <Input id="memo" placeholder="Optional note" />
+          </div>
+        </div>
+        <DrawerFooter>
+          <DrawerClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DrawerClose>
+          <DrawerClose asChild>
+            <Button>Confirm</Button>
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Drawer</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={drawerSource} />
+  </div>
+</details>

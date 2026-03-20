@@ -1,0 +1,127 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "./button.stories";
+import buttonSource from "../../../../../packages/ui/src/components/button.tsx?raw";
+
+<Meta of={ButtonStories} />
+
+<Title />
+<Subtitle>
+  A polymorphic action element with CVA variants and Radix <code>Slot</code>{" "}
+  support.
+</Subtitle>
+
+<Description>
+  Use <code>Button</code> as the primary interactive element for actions:
+  submitting forms, triggering dialogs, navigating with <code>asChild</code>,
+  and icon-only toolbars. Choose a variant that matches the action weight—
+  <code>default</code> for primary CTAs, <code>outline</code>/<code>ghost</code>{" "}
+  for secondary actions, and <code>destructive</code> for irreversible
+  operations.
+</Description>
+
+<Canvas of={ButtonStories.Variants} />
+
+## Installation
+
+```tsx
+import { Button, buttonVariants } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+import { Button } from "@origen-kit/ui"
+
+// Default primary action
+<Button>Save changes</Button>
+
+// Secondary / outline
+<Button variant="outline">Cancel</Button>
+
+// Icon-only — always include aria-label
+<Button size="icon" aria-label="Add item"><Plus /></Button>
+
+// Render as a link using asChild
+<Button asChild><a href="/dashboard">Go to dashboard</a></Button>
+```
+
+## Quick start
+
+<Canvas of={ButtonStories.Variants} />
+
+## Variants
+
+- `default` — Primary CTA. Uses the brand gradient. Use one per view.
+- `secondary` — Secondary action alongside a primary button.
+- `outline` — Tertiary or neutral action (cancel, back, filter).
+- `destructive` — Irreversible operations (delete, revoke access).
+- `ghost` — Low-emphasis actions, toolbar items, icon-only rows.
+- `link` — Inline text link–style navigation inside prose.
+
+## Sizes
+
+- `default` — `h-9`, standard label text.
+- `sm` — `h-8`, compact toolbars and filter bars.
+- `lg` — `h-10`, prominent hero CTAs.
+- `icon` — `h-9 w-9` square, icon-only buttons.
+
+## Accessibility
+
+- Always provide visible text or `aria-label` on `size="icon"` buttons.
+- Use `asChild` + `<a>` (or a router `Link`) for navigation so keyboard users and screen readers receive correct semantics.
+- Disabled buttons retain visible styling but remove pointer events; add a `Tooltip` or `title` if the reason is not obvious from context.
+
+## Recipe: transfer action bar
+
+<Source
+  language="tsx"
+  code={`import { ArrowRight, Plus } from "lucide-react"
+import { Button } from "@origen-kit/ui"
+
+export function TransferActionBar() {
+  return (
+    <div className="flex items-center gap-2">
+      <Button>
+        <Plus />
+        New transfer
+      </Button>
+      <Button variant="outline">
+        View history
+        <ArrowRight />
+      </Button>
+      <Button variant="ghost" size="icon" aria-label="Refresh">
+        ↻
+      </Button>
+    </div>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Button</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={buttonSource} />
+  </div>
+</details>

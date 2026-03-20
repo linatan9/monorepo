@@ -1,0 +1,119 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as ToggleStories from "./toggle.stories";
+import toggleSource from "../../../../../packages/ui/src/components/toggle.tsx?raw";
+
+<Meta of={ToggleStories} />
+
+<Title />
+<Subtitle>A single pressed/unpressed button built on Radix UI Toggle.</Subtitle>
+
+<Description>
+  Use <code>Toggle</code> for a single binary action in a toolbar or inline
+  setting—starring a transaction, muting notifications, or pinning a filter. For
+  mutually exclusive groups use
+  <code>ToggleGroup</code>. For settings that take effect immediately use{" "}
+  <code>Switch</code>.
+</Description>
+
+<Canvas of={ToggleStories.Basic} />
+
+## Installation
+
+```tsx
+import { Toggle } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Uncontrolled
+<Toggle aria-label="Star transaction">
+  <Star className="h-4 w-4" />
+</Toggle>
+
+// Controlled
+const [pressed, setPressed] = React.useState(false)
+<Toggle pressed={pressed} onPressedChange={setPressed} aria-label="Mute notifications">
+  {pressed ? <BellOff className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
+</Toggle>
+```
+
+## Quick start
+
+<Canvas of={ToggleStories.Basic} />
+
+## How it works
+
+- <code>Toggle</code> renders a <code>button</code> with
+  <code>aria-pressed</code>.
+- <code>pressed</code> / <code>onPressedChange</code> for controlled mode;
+  <code>defaultPressed</code> for uncontrolled.
+- <code>variant</code>: <code>"default"</code> (filled when pressed) or
+  <code>"outline"</code> (bordered).
+- <code>size</code>: <code>"sm"</code>, <code>"default"</code>,<code>"lg"</code>
+  .
+- Always set <code>aria-label</code> for icon-only toggles.
+
+## Accessibility
+
+- <code>aria-pressed</code> communicates the current state to screen readers.
+- Icon-only toggles must have <code>aria-label</code>—the icon alone is not sufficient.
+- Keyboard: <kbd>Space</kbd> / <kbd>Enter</kbd> toggles the pressed state.
+
+## Recipe: starred transactions filter
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { Toggle } from "@origen-kit/ui"
+import { Star } from "lucide-react"
+
+export function StarredFilter({
+  value,
+  onChange,
+}: {
+  value: boolean
+  onChange: (v: boolean) => void
+}) {
+  return (
+    <Toggle
+      pressed={value}
+      onPressedChange={onChange}
+      variant="outline"
+      size="sm"
+      aria-label="Show starred transactions only"
+    >
+      <Star className="mr-1.5 h-4 w-4" />
+      Starred
+    </Toggle>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Toggle</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={toggleSource} />
+  </div>
+</details>

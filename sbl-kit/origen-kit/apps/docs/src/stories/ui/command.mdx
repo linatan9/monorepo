@@ -1,0 +1,109 @@
+import {
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as CommandStories from "./command.stories";
+import commandSource from "../../../../../packages/ui/src/components/command.tsx?raw";
+
+<Meta of={CommandStories} />
+
+<Title />
+<Subtitle>
+  Command palette primitives built on <code>cmdk</code>.
+</Subtitle>
+
+<Description>
+  Use <code>Command</code> to build fast search/command palettes (navigation,
+  actions, fuzzy search). For most products, the recommended pattern is{" "}
+  <code>CommandDialog</code> (command palette in a modal).
+</Description>
+
+## Quick start
+
+<Primary />
+
+## How it works
+
+- <code>Command</code> is the container.
+- <code>CommandInput</code> renders the search input.
+- <code>CommandList</code> contains groups and items.
+- <code>CommandItem</code> represents an option; handle selection via
+  <code>onSelect</code>.
+- <code>CommandDialog</code> composes <code>Dialog</code> + <code>Command</code>
+  for a standard palette.
+
+## Accessibility
+
+- Use clear group headings for screen reader context.
+- When used as a dialog, ensure the trigger is focusable and has an accessible label.
+
+## Recipes
+
+### Command palette dialog
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import {
+  Button,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+} from "@origen-kit/ui"
+
+export function CommandPalette() {
+  const [open, setOpen] = React.useState(false)
+
+return (
+
+<>
+<Button onClick={() => setOpen(true)}>Open command palette</Button>
+<CommandDialog open={open} onOpenChange={setOpen}>
+<CommandInput placeholder="Search…" />
+<CommandList>
+<CommandEmpty>No results.</CommandEmpty>
+<CommandGroup heading="Navigation">
+<CommandItem onSelect={() => setOpen(false)}>Dashboard</CommandItem>
+<CommandItem onSelect={() => setOpen(false)}>Accounts</CommandItem>
+<CommandItem onSelect={() => setOpen(false)}>Transfers</CommandItem>
+</CommandGroup>
+<CommandSeparator />
+<CommandGroup heading="Settings">
+<CommandItem onSelect={() => setOpen(false)}>Profile</CommandItem>
+<CommandItem onSelect={() => setOpen(false)}>Security</CommandItem>
+</CommandGroup>
+</CommandList>
+</CommandDialog>
+</>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Command</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={commandSource} />
+  </div>
+</details>

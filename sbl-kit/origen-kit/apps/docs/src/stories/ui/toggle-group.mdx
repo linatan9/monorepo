@@ -1,0 +1,125 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as ToggleGroupStories from "./toggle-group.stories";
+import toggleGroupSource from "../../../../../packages/ui/src/components/toggle-group.tsx?raw";
+
+<Meta of={ToggleGroupStories} />
+
+<Title />
+<Subtitle>
+  A set of related toggle buttons built on Radix UI ToggleGroup. Supports single
+  and multiple selection.
+</Subtitle>
+
+<Description>
+  Use <code>ToggleGroup</code> for segmented controls—view mode switchers (list
+  / grid / table), status filters (Completed / Pending / Failed), and
+  multi-select tag pickers. Use
+  <code>type="single"</code> for radio-like exclusive selection and{" "}
+  <code>type="multiple"</code>
+  for checkbox-like multi-select.
+</Description>
+
+<Canvas of={ToggleGroupStories.Single} />
+
+## Installation
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Single selection (radio-like)
+<ToggleGroup type="single" defaultValue="list" aria-label="View mode">
+  <ToggleGroupItem value="list" aria-label="List view"><LayoutList className="h-4 w-4" /></ToggleGroupItem>
+  <ToggleGroupItem value="grid" aria-label="Grid view"><LayoutGrid className="h-4 w-4" /></ToggleGroupItem>
+</ToggleGroup>
+
+// Multiple selection
+<ToggleGroup type="multiple" aria-label="Status filter">
+  <ToggleGroupItem value="completed">Completed</ToggleGroupItem>
+  <ToggleGroupItem value="pending">Pending</ToggleGroupItem>
+  <ToggleGroupItem value="failed">Failed</ToggleGroupItem>
+</ToggleGroup>
+```
+
+## Quick start
+
+<Canvas of={ToggleGroupStories.Single} />
+
+## How it works
+
+- <code>ToggleGroup</code> is the root. Set <code>type="single"</code> or
+  <code>type="multiple"</code>.
+- Use <code>value</code> / <code>onValueChange</code> for controlled mode; <code>defaultValue</code> for uncontrolled.
+- With <code>type="single"</code>, <code>value</code> is a string. With <code>type="multiple"</code>, it is a string array.
+- To prevent deselecting the last item in single mode, guard <code>onValueChange</code>: <code>{"(v) => v && setValue(v)"}</code>.
+
+## Accessibility
+
+- The group has <code>role="group"</code>; each item has <code>aria-pressed</code>.
+- Always set <code>aria-label</code> on the group to describe what is being toggled.
+- Each icon-only item must have its own <code>aria-label</code>.
+- Keyboard: <kbd>Tab</kbd> enters the group; <kbd>Arrow keys</kbd> move between items.
+
+## Recipe: transaction status filter
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { ToggleGroup, ToggleGroupItem } from "@origen-kit/ui"
+
+const STATUSES = ["Completed", "Pending", "Failed"] as const
+
+export function StatusFilter({
+  value,
+  onChange,
+}: {
+  value: string[]
+  onChange: (v: string[]) => void
+}) {
+  return (
+    <ToggleGroup
+      type="multiple"
+      value={value}
+      onValueChange={onChange}
+      aria-label="Filter by transaction status"
+    >
+      {STATUSES.map((s) => (
+        <ToggleGroupItem key={s} value={s.toLowerCase()} aria-label={s}>
+          {s}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>ToggleGroup</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={toggleGroupSource} />
+  </div>
+</details>

@@ -1,0 +1,7 @@
+{
+  "tenantId": "tenant2",
+  "tenantName": "Credit Union One",
+  "theme": "credit-union",
+  "allowedAppIds": ["borrower", "underwriter"],
+  "defaultAppId": "borrower"
+}

@@ -1,0 +1,156 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as ToastStories from "./toast.stories";
+import toasterSource from "../../../../../packages/ui/src/components/toaster.tsx?raw";
+
+<Meta of={ToastStories} />
+
+<Title />
+<Subtitle>
+  A non-blocking notification system using <code>useToast</code> +{" "}
+  <code>Toaster</code>.
+</Subtitle>
+
+<Description>
+  Use <code>Toast</code> to give users feedback about background
+  operations—saves, uploads, transfers, and errors—without blocking the current
+  view. Render <code>Toaster</code> once at the root of your app and call{" "}
+  <code>toast()</code> from any component via the <code>useToast</code> hook.
+</Description>
+
+<Canvas of={ToastStories.Basic} />
+
+## Installation
+
+```tsx
+import { Toaster, useToast, ToastAction } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// 1. Mount Toaster once at root (e.g., in your App or layout component)
+export function App() {
+  return (
+    <>
+      <Toaster />
+      <RouterOutlet />
+    </>
+  );
+}
+
+// 2. Call toast() from any component
+import { useToast } from "@origen-kit/ui";
+
+export function SaveButton() {
+  const { toast } = useToast();
+
+  return (
+    <Button
+      onClick={async () => {
+        await save();
+        toast({ title: "Saved", description: "Your changes have been saved." });
+      }}
+    >
+      Save
+    </Button>
+  );
+}
+```
+
+## Quick start
+
+<Canvas of={ToastStories.Basic} />
+
+## How it works
+
+- <code>Toaster</code> renders all active toasts using <code>useToast</code>
+  internally.
+- <code>useToast()</code> returns <code>{"{ toast, dismiss, toasts }"}</code>.
+- <code>toast()</code> accepts <code>title</code>, <code>description</code>,
+  <code>variant</code>, <code>action</code>, and <code>type</code>.
+- <code>ToastAction</code> renders an inline action button. Pass
+  <code>altText</code> to describe the action for screen readers.
+- Multiple toasts stack; up to 20 can be queued at once.
+
+## Variants
+
+- **`default`** — neutral border, light background. For informational and success messages.
+- **`destructive`** — red border and background. For errors and critical failures.
+
+## Accessibility
+
+- Toasts use `role="status"` (or `"alert"` for destructive) so screen readers announce them.
+- The `type` prop (`"foreground"` / `"background"`) controls announcement priority.
+- `ToastAction` requires an `altText` for screen readers—describe what clicking the action does, not just its label.
+- Toasts are dismissible via swipe (touch) or the close button.
+
+## Recipe: async transfer feedback
+
+<Source
+  language="tsx"
+  code={`import { useToast, ToastAction } from "@origen-kit/ui"
+
+export function useTransfer() {
+  const { toast } = useToast()
+
+async function submitTransfer(payload: TransferPayload) {
+const toastRef = toast({
+title: "Sending transfer…",
+description: "Please wait.",
+})
+
+    try {
+      await api.transfer(payload)
+      toast({
+        title: "Transfer submitted",
+        description: payload.amount + " sent to " + payload.recipient + ".",
+      })
+    } catch (err) {
+      toast({
+        variant: "destructive",
+        title: "Transfer failed",
+        description: err.message,
+        action: (
+          <ToastAction altText="Retry the transfer" onClick={() => submitTransfer(payload)}>
+            Retry
+          </ToastAction>
+        ),
+      })
+    } finally {
+      toastRef.dismiss()
+    }
+
+}
+
+return { submitTransfer }
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Toaster</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={toasterSource} />
+  </div>
+</details>

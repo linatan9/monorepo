@@ -1,0 +1,6 @@
+{
+  "apps": [
+    { "id": "borrower", "name": "Borrower", "routePrefix": "/borrower" },
+    { "id": "underwriter", "name": "Underwriter", "routePrefix": "/underwriter" }
+  ]
+}

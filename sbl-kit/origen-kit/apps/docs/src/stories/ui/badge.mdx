@@ -1,0 +1,103 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as BadgeStories from "./badge.stories";
+import badgeSource from "../../../../../packages/ui/src/components/badge.tsx?raw";
+
+<Meta of={BadgeStories} />
+
+<Title />
+<Subtitle>A compact inline label for status, category, or count.</Subtitle>
+
+<Description>
+  Use <code>Badge</code> to communicate the state of an item without taking up
+  layout space—transaction status (Completed, Pending, Failed), account tiers,
+  notification counts, and category tags. Badges are non-interactive by default;
+  pair with a button or link if you need a clickable badge.
+</Description>
+
+<Canvas of={BadgeStories.Variants} />
+
+## Installation
+
+```tsx
+import { Badge } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<Badge>Default</Badge>
+<Badge variant="secondary">Secondary</Badge>
+<Badge variant="destructive">Destructive</Badge>
+<Badge variant="outline">Outline</Badge>
+```
+
+## Quick start
+
+<Canvas of={BadgeStories.Variants} />
+
+## How it works
+
+- <code>Badge</code> renders a <code>div</code> styled with CVA variants.
+- Pass any content as children—text, icons, or a combination.
+- The <code>variant</code> prop controls color and border style.
+- Use <code>className</code> to override size, color, or spacing for one-off customizations.
+
+## Variants
+
+- **`default`** — filled primary background. For general labels.
+- **`secondary`** — muted background. For success/completed states.
+- **`destructive`** — red background. For errors and failed states.
+- **`outline`** — border only. For neutral or pending states.
+
+## Accessibility
+
+- Badges are presentational. If a badge conveys status that screen readers need, add <code>aria-label</code> to the parent element or use visually hidden text.
+- Do not rely solely on color to communicate status—pair with text.
+
+## Recipe: transaction status badge
+
+<Source
+  language="tsx"
+  code={`import { Badge } from "@origen-kit/ui"
+
+type Status = "Completed" | "Pending" | "Failed" | "Processing"
+
+const statusVariant: Record<Status, "secondary" | "outline" | "destructive"> = {
+Completed: "secondary",
+Pending: "outline",
+Failed: "destructive",
+Processing: "outline",
+}
+
+export function TransactionStatusBadge({ status }: { status: Status }) {
+  return <Badge variant={statusVariant[status]}>{status}</Badge>
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Badge</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={badgeSource} />
+  </div>
+</details>

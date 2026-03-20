@@ -1,0 +1,155 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as DropdownMenuStories from "./dropdown-menu.stories";
+import dropdownMenuSource from "../../../../../packages/ui/src/components/dropdown-menu.tsx?raw";
+
+<Meta of={DropdownMenuStories} />
+
+<Title />
+<Subtitle>A contextual action menu built on Radix UI Dropdown Menu.</Subtitle>
+
+<Description>
+  Use <code>DropdownMenu</code> when a trigger button should reveal a list of
+  contextual actions—user account menus, row-level action menus, and view
+  preference panels. It is fully keyboard navigable and supports checkboxes,
+  radio groups, nested submenus, and keyboard shortcut hints.
+</Description>
+
+<Canvas of={DropdownMenuStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  // For checkbox/radio items:
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Actions</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>View</DropdownMenuItem>
+    <DropdownMenuItem>Edit</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem className="text-destructive focus:text-destructive">
+      Delete
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## Quick start
+
+<Canvas of={DropdownMenuStories.Basic} />
+
+## How it works
+
+- <code>DropdownMenu</code> is the root. It manages open state; no additional
+  <code>useState</code> is needed for open/close.
+- <code>DropdownMenuTrigger</code> opens the menu. Use <code>asChild</code> to
+  render as your own button.
+- <code>DropdownMenuContent</code> is the floating panel. It renders in a portal
+  and positions itself below the trigger.
+- <code>DropdownMenuGroup</code> groups items visually (no extra ARIA role).
+- <code>DropdownMenuLabel</code> is a non-interactive section header.
+- <code>DropdownMenuSeparator</code> renders a horizontal divider line.
+- <code>DropdownMenuShortcut</code> renders a right-aligned shortcut hint
+  (display only; does not register the hotkey).
+
+## Accessibility
+
+- Keyboard: <kbd>Enter</kbd>/<kbd>Space</kbd> opens; Arrow keys navigate items; <kbd>Escape</kbd> closes.
+- Disabled items have `aria-disabled="true"` and are skipped during keyboard navigation.
+- Icon children inside `DropdownMenuItem` do not need `aria-hidden`—Radix handles focus management.
+
+## Recipe: user account dropdown
+
+<Source
+  language="tsx"
+  code={`import { CreditCard, LogOut, Settings, User } from "lucide-react"
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@origen-kit/ui"
+
+export function UserAccountMenu({ name }: { name: string }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className="gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-muted text-xs font-medium">
+            {name[0].toUpperCase()}
+          </span>
+          {name}
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-52" align="end">
+        <DropdownMenuLabel>{name}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem><User />Profile</DropdownMenuItem>
+          <DropdownMenuItem><CreditCard />Billing</DropdownMenuItem>
+          <DropdownMenuItem><Settings />Settings</DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="text-destructive focus:text-destructive">
+          <LogOut />Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>DropdownMenu</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={dropdownMenuSource} />
+  </div>
+</details>

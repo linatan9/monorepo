@@ -1,0 +1,123 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as SliderStories from "./slider.stories";
+import sliderSource from "../../../../../packages/ui/src/components/slider.tsx?raw";
+
+<Meta of={SliderStories} />
+
+<Title />
+<Subtitle>
+  A draggable range input built on Radix UI Slider. Supports single value,
+  range, and stepped modes.
+</Subtitle>
+
+<Description>
+  Use <code>Slider</code> for selecting a numeric value or range within bounded
+  limits—transfer amounts, date ranges, filter thresholds, and settings with a
+  continuous scale. Always pair with a visible label and current value display.
+</Description>
+
+<Canvas of={SliderStories.SingleThumb} />
+
+## Installation
+
+```tsx
+import { Slider } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Single value (controlled)
+const [value, setValue] = React.useState<number[]>([500])
+<Slider value={value} onValueChange={setValue} min={0} max={10000} step={100} />
+
+// Range (two thumbs)
+const [range, setRange] = React.useState<number[]>([200, 2000])
+<Slider value={range} onValueChange={setRange} min={0} max={10000} step={100} />
+```
+
+## Quick start
+
+<Canvas of={SliderStories.SingleThumb} />
+
+## How it works
+
+- <code>value</code> is an array: single thumb uses <code>[n]</code>, range uses
+  <code>[min, max]</code>.
+- <code>onValueChange</code> receives the updated array on every drag.
+- <code>min</code>, <code>max</code>, <code>step</code> set bounds and
+  granularity.
+- <code>disabled</code> blocks interaction and applies muted styling.
+
+## Accessibility
+
+- Radix sets <code>role="slider"</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code>, and <code>aria-valuenow</code> on each thumb.
+- Add <code>aria-label</code> to describe the slider: <code>aria-label="Transfer amount"</code>.
+- Keyboard: <kbd>Arrow Left/Right</kbd> adjusts by <code>step</code>; <kbd>Home</kbd>/<kbd>End</kbd> jumps to min/max.
+
+## Recipe: transfer amount picker
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { Slider } from "@origen-kit/ui"
+
+export function TransferAmountSlider({
+  value,
+  onChange,
+  max = 10000,
+}: {
+  value: number
+  onChange: (v: number) => void
+  max?: number
+}) {
+  return (
+    <div className="space-y-3">
+      <div className="flex justify-between text-sm">
+        <span className="text-muted-foreground">Transfer amount</span>
+        <span className="font-bold tabular-nums">\${value.toLocaleString()}</span>
+      </div>
+      <Slider
+        value={[value]}
+        onValueChange={([v]) => onChange(v)}
+        min={100}
+        max={max}
+        step={100}
+        aria-label="Transfer amount"
+      />
+      <div className="flex justify-between text-xs text-muted-foreground">
+        <span>$100</span>
+        <span>\${max.toLocaleString()}</span>
+      </div>
+    </div>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Slider</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={sliderSource} />
+  </div>
+</details>

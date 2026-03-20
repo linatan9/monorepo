@@ -1,0 +1,129 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as HoverCardStories from "./hover-card.stories";
+import hoverCardSource from "../../../../../packages/ui/src/components/hover-card.tsx?raw";
+
+<Meta of={HoverCardStories} />
+
+<Title />
+<Subtitle>
+  A hover/focus popup for supplementary information, built on Radix UI
+  HoverCard.
+</Subtitle>
+
+<Description>
+  Use <code>HoverCard</code> for non-critical supplementary content that
+  enriches an element on hover—payee profiles, account details, user previews.
+  Unlike <code>Tooltip</code>, a HoverCard can contain rich content like images,
+  multiple fields, and links. Do not put required information in a HoverCard—it
+  is invisible on touch devices.
+</Description>
+
+<Canvas of={HoverCardStories.Basic} />
+
+## Installation
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<HoverCard openDelay={150}>
+  <HoverCardTrigger asChild>
+    <a href="/payees/jane-doe" className="underline underline-offset-4">
+      Jane Doe
+    </a>
+  </HoverCardTrigger>
+  <HoverCardContent className="w-72">
+    {/* Rich preview content */}
+  </HoverCardContent>
+</HoverCard>
+```
+
+## Quick start
+
+<Canvas of={HoverCardStories.Basic} />
+
+## How it works
+
+- <code>HoverCardTrigger</code> is the element that triggers on hover/focus. Use
+  <code>asChild</code> to forward.
+- <code>HoverCardContent</code> is the floating panel. Default width is auto;
+  set with <code>className="w-72"</code>.
+- <code>openDelay</code> (default 700ms) and <code>closeDelay</code> (default
+  300ms) control timing.
+- <code>side</code> and <code>align</code> control placement.
+
+## Accessibility
+
+- The hover card is accessible to keyboard users—it opens when the trigger gains focus.
+- Do not put critical information here; it is not announced automatically by screen readers.
+- All interactive content inside the card (links, buttons) must be keyboard reachable.
+
+## Recipe: payee hover card
+
+<Source
+  language="tsx"
+  code={`import { Avatar, AvatarFallback, HoverCard, HoverCardContent, HoverCardTrigger, Separator } from "@origen-kit/ui"
+import { CalendarDays } from "lucide-react"
+
+export function PayeeLink({ payee }: { payee: Payee }) {
+  const initials = payee.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()
+
+return (
+
+<HoverCard openDelay={150}>
+<HoverCardTrigger asChild>
+<a href={"/payees/" + payee.id} className="text-sm font-medium underline underline-offset-4">
+{payee.name}
+</a>
+</HoverCardTrigger>
+<HoverCardContent className="w-72">
+<div className="flex gap-3">
+<Avatar>
+<AvatarFallback>{initials}</AvatarFallback>
+</Avatar>
+<div className="space-y-1 flex-1">
+<p className="text-sm font-medium">{payee.name}</p>
+<p className="text-xs text-muted-foreground">{payee.email}</p>
+<Separator className="my-2" />
+<div className="flex items-center text-xs text-muted-foreground gap-1">
+<CalendarDays className="h-3 w-3" />
+<span>Added {payee.addedAt} · {payee.transferCount} transfers</span>
+</div>
+</div>
+</div>
+</HoverCardContent>
+</HoverCard>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>HoverCard</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={hoverCardSource} />
+  </div>
+</details>

@@ -1,0 +1,167 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as TableStories from "./table.stories";
+import tableSource from "../../../../../packages/ui/src/components/table.tsx?raw";
+
+<Meta of={TableStories} />
+
+<Title />
+<Subtitle>
+  A composable HTML table with Tailwind styling, hover states, and responsive
+  overflow scrolling.
+</Subtitle>
+
+<Description>
+  Use <code>Table</code> for structured tabular data: transaction listings, user
+  rosters, audit logs. The component wraps native HTML table elements with
+  consistent token-driven styling. For sortable, paginated, or virtualized
+  tables combine it with a data-grid library and these shell components.
+</Description>
+
+<Canvas of={TableStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Name</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>ACH Transfer</TableCell>
+      <TableCell className="text-right">$1,200.00</TableCell>
+    </TableRow>
+  </TableBody>
+  <TableFooter>
+    <TableRow>
+      <TableCell>Total</TableCell>
+      <TableCell className="text-right">$1,200.00</TableCell>
+    </TableRow>
+  </TableFooter>
+</Table>
+```
+
+## Quick start
+
+<Canvas of={TableStories.Basic} />
+
+## How it works
+
+- <code>Table</code> wraps the native <code>&lt;table&gt;</code> in a scrollable
+  <code>div</code> so wide tables scroll horizontally instead of overflowing.
+- <code>TableHeader</code> / <code>TableBody</code> / <code>TableFooter</code>
+  map to <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>,
+  <code>&lt;tfoot&gt;</code>.
+- <code>TableRow</code> adds hover highlight and selected state styling.
+- <code>TableHead</code> (<code>&lt;th&gt;</code>) uses muted text and aligns
+  left by default—add <code>className="text-right"</code> for numeric columns.
+- <code>TableCell</code> (<code>&lt;td&gt;</code>) uses consistent padding; add
+  <code>tabular-nums</code> for monetary columns.
+- <code>TableCaption</code> renders below the table as supplemental context.
+
+## Accessibility
+
+- Provide a visible <code>TableCaption</code> or an <code>aria-label</code> on <code>Table</code> to describe the table's purpose.
+- For sortable columns, add <code>aria-sort</code> to <code>TableHead</code> and a keyboard-activatable sort control.
+- Row selection state is reflected via <code>data-[state=selected]:bg-muted</code>—wire it with your selection logic.
+
+## Recipe: transaction listing table
+
+<Source
+  language="tsx"
+  code={`import { Badge, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@origen-kit/ui"
+
+type Transaction = {
+id: string
+description: string
+date: string
+amount: string
+status: "Completed" | "Pending"
+}
+
+export function TransactionTable({ rows }: { rows: Transaction[] }) {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Reference</TableHead>
+          <TableHead>Description</TableHead>
+          <TableHead>Date</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="text-right">Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row.id}>
+            <TableCell className="font-mono text-xs text-muted-foreground">
+              {row.id}
+            </TableCell>
+            <TableCell>{row.description}</TableCell>
+            <TableCell className="text-muted-foreground">{row.date}</TableCell>
+            <TableCell>
+              <Badge variant={row.status === "Completed" ? "secondary" : "outline"}>
+                {row.status}
+              </Badge>
+            </TableCell>
+            <TableCell
+              className={\`text-right tabular-nums font-medium \${
+                row.amount.startsWith("+") ? "text-green-600" : ""
+              }\`}
+            >
+              {row.amount}
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Table</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={tableSource} />
+  </div>
+</details>

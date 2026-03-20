@@ -1,0 +1,151 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as SheetStories from "./sheet.stories";
+import sheetSource from "../../../../../packages/ui/src/components/sheet.tsx?raw";
+
+<Meta of={SheetStories} />
+
+<Title />
+<Subtitle>
+  A side panel overlay for secondary workflows, built on Radix UI Dialog.
+</Subtitle>
+
+<Description>
+  Use <code>Sheet</code> when a workflow needs more space than a popover but
+  shouldn't navigate away from the current page—transaction details, filter
+  panels, inline forms, and navigation drawers. Slides in from any edge (
+  <code>right</code>, <code>left</code>, <code>top</code>, <code>bottom</code>).
+</Description>
+
+<Canvas of={SheetStories.Right} />
+
+## Installation
+
+```tsx
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<Sheet>
+  <SheetTrigger asChild>
+    <Button variant="outline">Open sheet</Button>
+  </SheetTrigger>
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Transfer details</SheetTitle>
+      <SheetDescription>Review before submitting.</SheetDescription>
+    </SheetHeader>
+    {/* content */}
+    <SheetFooter>
+      <Button variant="outline">Cancel</Button>
+      <Button>Confirm</Button>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+## Quick start
+
+<Canvas of={SheetStories.Right} />
+
+## How it works
+
+- <code>SheetTrigger</code> opens the panel. Use <code>asChild</code> to forward
+  onto your own button.
+- <code>SheetContent</code> is the panel itself. The <code>side</code> prop sets
+  which edge it slides from.
+- <code>SheetHeader</code> / <code>SheetFooter</code> provide consistent padding
+  for title and actions.
+- For controlled usage, omit <code>SheetTrigger</code> and pass <code>open</code> / <code>onOpenChange</code> to <code>Sheet</code>.
+- Clicking the overlay or pressing Escape closes the sheet.
+
+## Accessibility
+
+- Focus traps inside the sheet while open.
+- <code>SheetTitle</code> is announced when the sheet opens.
+- Keyboard: <kbd>Escape</kbd> closes the sheet and returns focus to the trigger.
+
+## Recipe: transfer review sheet
+
+<Source
+  language="tsx"
+  code={`import { Button, Separator, Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@origen-kit/ui"
+
+export function TransferReviewSheet({ transfer, onConfirm }: { transfer: Transfer; onConfirm: () => void }) {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button>Review transfer</Button>
+      </SheetTrigger>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Review transfer</SheetTitle>
+          <SheetDescription>Confirm the details below before submitting.</SheetDescription>
+        </SheetHeader>
+        <div className="py-6 space-y-4 text-sm">
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">From</span>
+            <span className="font-medium">{transfer.from}</span>
+          </div>
+          <Separator />
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">To</span>
+            <span className="font-medium">{transfer.to}</span>
+          </div>
+          <Separator />
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Amount</span>
+            <span className="font-bold text-base tabular-nums">{transfer.amount}</span>
+          </div>
+          <Separator />
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">Estimated arrival</span>
+            <span>{transfer.eta}</span>
+          </div>
+        </div>
+        <SheetFooter>
+          <Button variant="outline">Cancel</Button>
+          <Button onClick={onConfirm}>Confirm transfer</Button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Sheet</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={sheetSource} />
+  </div>
+</details>

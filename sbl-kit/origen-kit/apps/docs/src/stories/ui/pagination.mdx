@@ -1,0 +1,168 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as PaginationStories from "./pagination.stories";
+import paginationSource from "../../../../../packages/ui/src/components/pagination.tsx?raw";
+
+<Meta of={PaginationStories} />
+
+<Title />
+<Subtitle>
+  Composable pagination controls for navigating multi-page content.
+</Subtitle>
+
+<Description>
+  Use <code>Pagination</code> below tables and lists that span multiple
+  pages—transaction history, user rosters, audit logs. Build page-link
+  pagination (href-based) for server-rendered pages or controlled pagination
+  (onClick-based) for client-side data tables.
+</Description>
+
+<Canvas of={PaginationStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Link-based (server-rendered pages)
+<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious href="/transactions?page=2" />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="/transactions?page=1">1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="/transactions?page=2">2</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="/transactions?page=3" isActive>
+        3
+      </PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="/transactions?page=4" />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+## Quick start
+
+<Canvas of={PaginationStories.Basic} />
+
+## How it works
+
+- <code>Pagination</code> is the root wrapper with
+  <code>role="navigation"</code> and <code>aria-label="pagination"</code>.
+- <code>PaginationContent</code> is the <code>ul</code> container.
+- <code>PaginationLink</code> renders an <code>a</code> tag. Set
+  <code>isActive</code> for the current page.
+- <code>PaginationPrevious</code> / <code>PaginationNext</code> are pre-styled
+  arrow links.
+- <code>PaginationEllipsis</code> renders <code>…</code> for collapsed page
+  ranges.
+- For client-side pagination, use <code>onClick</code> + <code>e.preventDefault()</code> and manage state externally.
+
+## Accessibility
+
+- <code>role="navigation"</code> and <code>aria-label="pagination"</code> are
+  set on the root.
+- The active page link has <code>aria-current="page"</code>.
+- Disabled Previous/Next should have <code>aria-disabled="true"</code> and <code>pointer-events-none</code>.
+
+## Recipe: controlled transaction pagination
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@origen-kit/ui"
+
+export function TransactionPagination({
+  page,
+  totalPages,
+  onPageChange,
+}: {
+  page: number
+  totalPages: number
+  onPageChange: (p: number) => void
+}) {
+  function go(p: number) {
+    return (e: React.MouseEvent) => {
+      e.preventDefault()
+      if (p >= 1 && p <= totalPages) onPageChange(p)
+    }
+  }
+
+return (
+
+<Pagination>
+<PaginationContent>
+<PaginationItem>
+<PaginationPrevious href="#" onClick={go(page - 1)} aria-disabled={page === 1} className={page === 1 ? "pointer-events-none opacity-50" : ""} />
+</PaginationItem>
+<PaginationItem><PaginationLink href="#" onClick={go(1)} isActive={page === 1}>1</PaginationLink></PaginationItem>
+{page > 3 && <PaginationItem><PaginationEllipsis /></PaginationItem>}
+{page > 2 && page < totalPages && (
+<PaginationItem><PaginationLink href="#" onClick={go(page)} isActive>{page}</PaginationLink></PaginationItem>
+)}
+{page < totalPages - 1 && <PaginationItem><PaginationEllipsis /></PaginationItem>}
+{totalPages > 1 && (
+<PaginationItem><PaginationLink href="#" onClick={go(totalPages)} isActive={page === totalPages}>{totalPages}</PaginationLink></PaginationItem>
+)}
+<PaginationItem>
+<PaginationNext href="#" onClick={go(page + 1)} aria-disabled={page === totalPages} className={page === totalPages ? "pointer-events-none opacity-50" : ""} />
+</PaginationItem>
+</PaginationContent>
+</Pagination>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Pagination</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={paginationSource} />
+  </div>
+</details>

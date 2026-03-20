@@ -1,0 +1,124 @@
+import {
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as FormStories from "./form.stories";
+import formSource from "../../../../../packages/ui/src/components/form.tsx?raw";
+
+<Meta of={FormStories} />
+
+<Title />
+<Subtitle>
+  React Hook Form helpers for consistent labeling, descriptions, and error
+  messages.
+</Subtitle>
+
+<Description>
+  These helpers wrap <code>react-hook-form</code> to standardize field structure
+  and accessibility: label → control → description → message. They do not
+  contain business validation logic; you provide rules and submit handlers.
+</Description>
+
+## Quick start
+
+<Primary />
+
+## How it works
+
+- <code>Form</code> is <code>FormProvider</code>.
+- <code>FormField</code> wraps RHF’s <code>Controller</code> and binds the field
+  name into context.
+- <code>FormControl</code> wires up <code>aria-describedby</code> and
+  <code>aria-invalid</code> based on field state.
+- <code>FormMessage</code> renders either the RHF error message or custom
+  children.
+
+## Accessibility
+
+- Always use <code>FormLabel</code> for visible labeling.
+- Use <code>FormDescription</code> for helpful instructions; it will be referenced via <code>aria-describedby</code>.
+- Do not hide errors solely by color—<code>FormMessage</code> provides textual feedback.
+
+## Recipe: common field structure
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { useForm } from "react-hook-form"
+import {
+  Button,
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  Input,
+} from "@origen-kit/ui"
+
+type Values = { email: string }
+
+export function EmailForm() {
+  const form = useForm<Values>({ defaultValues: { email: "" } })
+
+return (
+
+<Form {...form}>
+<form
+className="space-y-4"
+onSubmit={form.handleSubmit(() => {
+// submit
+})} >
+<FormField
+control={form.control}
+name="email"
+rules={{
+            required: "Email is required",
+            pattern: {
+              value: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/,
+              message: "Enter a valid email",
+            },
+          }}
+render={({ field }) => (
+<FormItem>
+<FormLabel>Email</FormLabel>
+<FormControl>
+<Input placeholder="name@example.com" {...field} />
+</FormControl>
+<FormDescription>We’ll send updates to this address.</FormDescription>
+<FormMessage />
+</FormItem>
+)}
+/>
+<Button type="submit">Submit</Button>
+</form>
+</Form>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Form</code> helpers
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={formSource} />
+  </div>
+</details>

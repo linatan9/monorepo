@@ -1,0 +1,160 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as CheckboxStories from "./checkbox.stories";
+import checkboxSource from "../../../../../packages/ui/src/components/checkbox.tsx?raw";
+
+<Meta of={CheckboxStories} />
+
+<Title />
+<Subtitle>
+  A binary toggle input built on Radix UI Checkbox with indeterminate state
+  support.
+</Subtitle>
+
+<Description>
+  Use <code>Checkbox</code> for binary choices (agree / disagree, enable /
+  disable) and multi-select groups. It supports controlled (<code>checked</code>
+  /<code>onCheckedChange</code>), uncontrolled (<code>defaultChecked</code>),
+  and an <code>indeterminate</code> state for "select all" patterns. Always pair
+  with a <code>Label</code> component for accessibility.
+</Description>
+
+<Canvas of={CheckboxStories.Basic} />
+
+## Installation
+
+```tsx
+import { Checkbox } from "@origen-kit/ui";
+import { Label } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Uncontrolled
+<div className="flex items-center gap-2">
+  <Checkbox id="terms" />
+  <Label htmlFor="terms">Accept terms and conditions</Label>
+</div>
+
+// Controlled
+const [checked, setChecked] = React.useState(false)
+
+<Checkbox
+  checked={checked}
+  onCheckedChange={(v) => setChecked(v === true)}
+/>
+
+// Indeterminate (partial select)
+<Checkbox checked="indeterminate" />
+```
+
+## Quick start
+
+<Canvas of={CheckboxStories.Basic} />
+
+## How it works
+
+- <code>Checkbox</code> renders a styled <code>button</code> with
+  <code>role="checkbox"</code>.
+- <code>checked</code> accepts <code>true</code>, <code>false</code>, or
+  <code>"indeterminate"</code>.
+- <code>onCheckedChange</code> receives <code>boolean | "indeterminate"</code>
+  —cast to boolean if your state is boolean.
+- For react-hook-form, wrap with <code>FormField</code> and pass <code>field.value</code> to <code>checked</code>.
+
+## Accessibility
+
+- Always use a visible <code>Label</code> linked via <code>htmlFor</code>/<code>id</code>, or set <code>aria-label</code> directly on the checkbox.
+- For groups, wrap in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.
+- Keyboard: <kbd>Space</kbd> toggles the checkbox when focused.
+
+## Recipe: bulk row selection
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { Checkbox, Label } from "@origen-kit/ui"
+
+export function BulkSelectTable({ rows }: { rows: { id: string; label: string }[] }) {
+  const [selected, setSelected] = React.useState<Set<string>>(new Set())
+
+const allSelected = selected.size === rows.length
+const someSelected = selected.size > 0 && !allSelected
+
+function toggleAll() {
+setSelected(allSelected ? new Set() : new Set(rows.map((r) => r.id)))
+}
+
+function toggle(id: string) {
+setSelected((prev) => {
+const next = new Set(prev)
+next.has(id) ? next.delete(id) : next.add(id)
+return next
+})
+}
+
+return (
+
+<table>
+<thead>
+<tr>
+<th>
+<Checkbox
+aria-label="Select all rows"
+checked={allSelected ? true : someSelected ? "indeterminate" : false}
+onCheckedChange={toggleAll}
+/>
+</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+{rows.map((row) => (
+<tr key={row.id}>
+<td>
+<Checkbox
+id={\`row-\${row.id}\`}
+checked={selected.has(row.id)}
+onCheckedChange={() => toggle(row.id)}
+aria-label={\`Select \${row.label}\`}
+/>
+</td>
+<td>
+<Label htmlFor={\`row-\${row.id}\`}>{row.label}</Label>
+</td>
+</tr>
+))}
+</tbody>
+</table>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Checkbox</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={checkboxSource} />
+  </div>
+</details>

@@ -1,0 +1,62 @@
+import {
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as ResizableStories from "./resizable.stories";
+import resizableSource from "../../../../../packages/ui/src/components/resizable.tsx?raw";
+
+<Meta of={ResizableStories} />
+
+<Title />
+<Subtitle>
+  Resizable layout primitives built on <code>react-resizable-panels</code>.
+</Subtitle>
+
+<Description>
+  Use resizable panels for power-user workflows (dashboards, split editors,
+  inspectors). Keep the content of each panel independently scrollable to avoid
+  page scroll issues.
+</Description>
+
+## Quick start
+
+<Primary />
+
+## How it works
+
+- <code>ResizablePanelGroup</code> defines orientation and manages layout.
+- <code>ResizablePanel</code> defines resizable regions with optional
+  constraints.
+- <code>ResizableHandle</code> is the draggable separator; use
+  <code>withHandle</code> to show a grab affordance.
+
+## UX guidance (fintech dashboards)
+
+- Default sizes should reflect primary vs secondary content (e.g., 65/35).
+- Set <code>minSize</code> to prevent panels from collapsing into unusable widths.
+- Avoid nesting too many resizable groups; it can become hard to control.
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Resizable</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={resizableSource} />
+  </div>
+</details>

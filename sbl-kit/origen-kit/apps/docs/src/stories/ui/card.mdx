@@ -1,0 +1,134 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as CardStories from "./card.stories";
+import cardSource from "../../../../../packages/ui/src/components/card.tsx?raw";
+
+<Meta of={CardStories} />
+
+<Title />
+<Subtitle>
+  A surface container with composable header, content, and footer slots.
+</Subtitle>
+
+<Description>
+  Use <code>Card</code> as the foundation for account summaries, transaction
+  panels, stat widgets, and settings sections. The component is purely
+  presentational—it provides layout and elevation without enforcing any specific
+  data shape. Compose <code>CardHeader</code>, <code>CardContent</code>, and{" "}
+  <code>CardFooter</code> freely and omit any slot you don't need.
+</Description>
+
+<Canvas of={CardStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Checking account</CardTitle>
+    <CardDescription>Available balance</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <p className="text-3xl font-bold">$24,512.00</p>
+  </CardContent>
+  <CardFooter>
+    <Button>Transfer funds</Button>
+  </CardFooter>
+</Card>
+```
+
+## Quick start
+
+<Canvas of={CardStories.Basic} />
+
+## How it works
+
+- <code>Card</code> is a styled <code>div</code> with border, background, and
+  rounded corners.
+- <code>CardHeader</code> adds vertical padding and a flex column layout for
+  title + description.
+- <code>CardTitle</code> / <code>CardDescription</code> are semantic heading and
+  paragraph wrappers.
+- <code>CardContent</code> adds horizontal and bottom padding for the main
+  content area.
+- <code>CardFooter</code> aligns children in a flex row with top padding.
+- Any slot can be omitted—a card with only <code>CardContent</code> is perfectly valid.
+
+## Accessibility
+
+- Use a meaningful <code>CardTitle</code> so screen readers can identify the card's purpose.
+- If cards are interactive (clickable), wrap the whole card in a <code>button</code> or <code>a</code> and add <code>aria-label</code>.
+- For stat cards, ensure numbers have context: pair the value with a visible label in <code>CardDescription</code>.
+
+## Recipe: account summary card
+
+<Source
+  language="tsx"
+  code={`import { Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@origen-kit/ui"
+
+export function AccountSummaryCard({ account }: { account: Account }) {
+  return (
+    <Card className="max-w-sm">
+      <CardHeader>
+        <CardDescription>{account.type}</CardDescription>
+        <CardTitle className="text-3xl font-bold tabular-nums">
+          {account.balance}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-1 text-sm text-muted-foreground">
+        <div className="flex justify-between">
+          <span>Available</span>
+          <span className="font-medium text-foreground">{account.available}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Pending</span>
+          <span className="font-medium text-foreground">{account.pending}</span>
+        </div>
+      </CardContent>
+      <CardFooter>
+        <Button className="w-full">Transfer funds</Button>
+      </CardFooter>
+    </Card>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Card</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={cardSource} />
+  </div>
+</details>

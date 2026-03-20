@@ -1,0 +1,114 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as LabelStories from "./label.stories";
+import labelSource from "../../../../../packages/ui/src/components/label.tsx?raw";
+
+<Meta of={LabelStories} />
+
+<Title />
+<Subtitle>An accessible form label built on Radix UI Label.</Subtitle>
+
+<Description>
+  Use <code>Label</code> with every form control—<code>Input</code>,{" "}
+  <code>Select</code>,<code>Checkbox</code>, <code>Switch</code>, and{" "}
+  <code>RadioGroupItem</code>. Linking a label via
+  <code>htmlFor</code>/<code>id</code> makes the clickable area larger and
+  ensures screen readers announce the label when the control receives focus.
+</Description>
+
+<Canvas of={LabelStories.Basic} />
+
+## Installation
+
+```tsx
+import { Label } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<div className="space-y-1.5">
+  <Label htmlFor="amount">Transfer amount</Label>
+  <Input id="amount" placeholder="$0.00" />
+</div>
+
+// Required field indicator
+<Label htmlFor="routing">
+  Routing number <span className="text-destructive">*</span>
+</Label>
+```
+
+## Quick start
+
+<Canvas of={LabelStories.Basic} />
+
+## How it works
+
+- <code>Label</code> renders a <code>label</code> element. When clicked, it
+  focuses the associated control.
+- Link via <code>htmlFor</code> on the label and <code>id</code> on the input—they must match.
+- Disabling the associated input automatically styles the label as muted via the peer selector.
+- For inline controls (Checkbox, Switch), use a flex row with a small gap.
+
+## Accessibility
+
+- Always pair every form control with a <code>Label</code>. Hidden controls still need an <code>aria-label</code>.
+- For groups of checkboxes or radio buttons, wrap in a <code>fieldset</code> and use <code>legend</code> as the group label.
+- Required fields should have both a visual indicator and <code>aria-required="true"</code> on the input.
+
+## Recipe: form field group
+
+<Source
+  language="tsx"
+  code={`import { Input, Label } from "@origen-kit/ui"
+
+export function TransferFormFields() {
+  return (
+    <div className="space-y-4 max-w-sm">
+      <div className="space-y-1.5">
+        <Label htmlFor="recipient">
+          Recipient name <span className="text-destructive" aria-hidden>*</span>
+        </Label>
+        <Input id="recipient" placeholder="Full name" required aria-required="true" />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="routing">
+          Routing number <span className="text-destructive" aria-hidden>*</span>
+        </Label>
+        <Input id="routing" placeholder="9-digit routing number" required aria-required="true" />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="account">Account number</Label>
+        <Input id="account" placeholder="Account number" />
+      </div>
+    </div>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Label</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={labelSource} />
+  </div>
+</details>

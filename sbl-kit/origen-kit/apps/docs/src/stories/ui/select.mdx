@@ -1,0 +1,156 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as SelectStories from "./select.stories";
+import selectSource from "../../../../../packages/ui/src/components/select.tsx?raw";
+
+<Meta of={SelectStories} />
+
+<Title />
+<Subtitle>
+  A fully accessible dropdown selector built on Radix UI Select.
+</Subtitle>
+
+<Description>
+  Use <code>Select</code> when the user must choose one value from a predefined
+  list. It supports grouping with <code>SelectGroup</code>/
+  <code>SelectLabel</code>, disabled items, and both controlled (
+  <code>value</code>/<code>onValueChange</code>) and uncontrolled (
+  <code>defaultValue</code>) modes. For free-text search with suggestions, use{" "}
+  <code>Command</code> instead.
+</Description>
+
+<Canvas of={SelectStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Uncontrolled
+<Select defaultValue="usd">
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="usd">USD</SelectItem>
+    <SelectItem value="eur">EUR</SelectItem>
+  </SelectContent>
+</Select>
+
+// Controlled
+const [currency, setCurrency] = React.useState("usd")
+
+<Select value={currency} onValueChange={setCurrency}>
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="usd">USD</SelectItem>
+    <SelectItem value="eur">EUR</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+## Quick start
+
+<Canvas of={SelectStories.Basic} />
+
+## How it works
+
+- <code>Select</code> is the root; set <code>value</code>/
+  <code>onValueChange</code> for controlled or <code>defaultValue</code> for
+  uncontrolled.
+- <code>SelectTrigger</code> renders the button. Place <code>SelectValue</code>
+  inside it to display the selected label.
+- <code>SelectContent</code> renders the dropdown panel in a portal.
+- <code>SelectGroup</code> + <code>SelectLabel</code> visually group related
+  items.
+- <code>SelectItem</code> represents a single option; add <code>disabled</code>
+  to restrict selection.
+
+## Accessibility
+
+- The trigger has `role="combobox"` and `aria-expanded`. The listbox has `role="listbox"`.
+- Keyboard: <kbd>Space</kbd>/<kbd>Enter</kbd> opens; Arrow keys navigate; <kbd>Escape</kbd> closes.
+- Selected item receives `aria-selected="true"` automatically via Radix.
+- Always pair with a visible `Label` using `htmlFor`/`id`.
+
+## Recipe: account type selector
+
+<Source
+  language="tsx"
+  code={`import { Label, Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@origen-kit/ui"
+
+export function AccountTypeSelector({
+  value,
+  onChange,
+}: {
+  value: string
+  onChange: (v: string) => void
+}) {
+  return (
+    <div className="grid gap-1.5">
+      <Label htmlFor="account-type">Account type</Label>
+      <Select value={value} onValueChange={onChange}>
+        <SelectTrigger id="account-type">
+          <SelectValue placeholder="Select account type" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Personal</SelectLabel>
+            <SelectItem value="checking">Checking</SelectItem>
+            <SelectItem value="savings">Savings</SelectItem>
+          </SelectGroup>
+          <SelectSeparator />
+          <SelectGroup>
+            <SelectLabel>Business</SelectLabel>
+            <SelectItem value="business-checking">Business Checking</SelectItem>
+            <SelectItem value="money-market">Money Market</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Select</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={selectSource} />
+  </div>
+</details>

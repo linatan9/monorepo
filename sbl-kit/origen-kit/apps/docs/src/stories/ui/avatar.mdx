@@ -1,0 +1,112 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as AvatarStories from "./avatar.stories";
+import avatarSource from "../../../../../packages/ui/src/components/avatar.tsx?raw";
+
+<Meta of={AvatarStories} />
+
+<Title />
+<Subtitle>
+  A user avatar with automatic image fallback, built on Radix UI Avatar.
+</Subtitle>
+
+<Description>
+  Use <code>Avatar</code> for user profile pictures in headers, account lists,
+  transaction rows, and team member displays. Always provide{" "}
+  <code>AvatarFallback</code>—it renders initials or an icon when the image
+  fails to load, is slow, or is not provided.
+</Description>
+
+<Canvas of={AvatarStories.WithImage} />
+
+## Installation
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<Avatar>
+  <AvatarImage src={user.avatarUrl} alt={user.name} />
+  <AvatarFallback>{user.initials}</AvatarFallback>
+</Avatar>
+```
+
+## Quick start
+
+<Canvas of={AvatarStories.WithImage} />
+
+## How it works
+
+- <code>Avatar</code> is the root container. Control size with Tailwind
+  width/height classes.
+- <code>AvatarImage</code> renders the image. Radix tracks load state and
+  automatically shows the fallback if the image fails.
+- <code>AvatarFallback</code> renders when the image is loading or unavailable.
+  Use initials (1–2 chars) or an icon.
+- Default size is <code>h-10 w-10</code>. Override with <code>className="h-8 w-8"</code> etc.
+
+## Accessibility
+
+- Always set a descriptive <code>alt</code> on <code>AvatarImage</code> (e.g., the user's full name).
+- If the avatar is purely decorative (the user's name is already visible nearby), use <code>alt=""</code>.
+- For avatar groups, add an <code>aria-label</code> on the container describing how many members are shown.
+
+## Recipe: user profile row
+
+<Source
+  language="tsx"
+  code={`import { Avatar, AvatarFallback, AvatarImage } from "@origen-kit/ui"
+
+export function UserRow({ user }: { user: { name: string; email: string; avatarUrl?: string } }) {
+  const initials = user.name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase()
+
+return (
+
+<div className="flex items-center gap-3">
+<Avatar>
+<AvatarImage src={user.avatarUrl} alt={user.name} />
+<AvatarFallback>{initials}</AvatarFallback>
+</Avatar>
+<div>
+<p className="text-sm font-medium leading-none">{user.name}</p>
+<p className="text-xs text-muted-foreground mt-1">{user.email}</p>
+</div>
+</div>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Avatar</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={avatarSource} />
+  </div>
+</details>

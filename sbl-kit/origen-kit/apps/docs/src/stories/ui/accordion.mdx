@@ -1,0 +1,135 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as AccordionStories from "./accordion.stories";
+import accordionSource from "../../../../../packages/ui/src/components/accordion.tsx?raw";
+
+<Meta of={AccordionStories} />
+
+<Title />
+<Subtitle>Collapsible disclosure panels built on Radix UI Accordion.</Subtitle>
+
+<Description>
+  Use <code>Accordion</code> to progressively disclose information—FAQ sections,
+  settings categories, and multi-section forms where showing everything at once
+  would overwhelm the user. Supports <code>single</code> (only one panel open)
+  and <code>multiple</code> (several open simultaneously) modes.
+</Description>
+
+<Canvas of={AccordionStories.Single} />
+
+## Installation
+
+```tsx
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Single: only one item open at a time
+<Accordion type="single" collapsible>
+  <AccordionItem value="item-1">
+    <AccordionTrigger>What are the transfer limits?</AccordionTrigger>
+    <AccordionContent>
+      Standard accounts have a $10,000 daily limit.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+
+// Multiple: several items can be open simultaneously
+<Accordion type="multiple">
+  <AccordionItem value="security">
+    <AccordionTrigger>Security settings</AccordionTrigger>
+    <AccordionContent>…</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+## Quick start
+
+<Canvas of={AccordionStories.Single} />
+
+## How it works
+
+- <code>Accordion</code> is the root. Set <code>type="single"</code> or
+  <code>type="multiple"</code>.
+- With <code>type="single"</code>, add <code>collapsible</code> to allow closing the active item.
+- <code>AccordionItem</code> is one row. Each needs a unique <code>value</code>
+  string.
+- <code>AccordionTrigger</code> is the clickable header—it handles the chevron
+  icon automatically.
+- <code>AccordionContent</code> is the body. It animates open/closed.
+- For controlled usage, pass <code>value</code> and <code>onValueChange</code> to the root.
+
+## Accessibility
+
+- Each trigger has <code>aria-expanded</code> and <code>aria-controls</code> wired automatically by Radix.
+- Keyboard: <kbd>Enter</kbd> / <kbd>Space</kbd> toggles the focused item; <kbd>Arrow Up/Down</kbd> moves between triggers.
+- Do not nest interactive elements (buttons, links) inside <code>AccordionTrigger</code>—use <code>AccordionContent</code> instead.
+
+## Recipe: FAQ section
+
+<Source
+  language="tsx"
+  code={`import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@origen-kit/ui"
+
+const faqs = [
+{
+q: "How long do ACH transfers take?",
+a: "Standard ACH transfers settle in 1–3 business days. Same-day ACH is available for transfers initiated before 2 PM ET.",
+},
+{
+q: "What is the daily transfer limit?",
+a: "Standard accounts can transfer up to $10,000 per day. Contact support to request a higher limit.",
+},
+{
+q: "Can I cancel a transfer after it is submitted?",
+a: "Transfers can be cancelled within 30 minutes of submission if they have not yet been processed by our payment network.",
+},
+]
+
+export function TransferFAQ() {
+  return (
+    <Accordion type="single" collapsible className="w-full max-w-xl">
+      {faqs.map((faq, i) => (
+        <AccordionItem key={i} value={"item-" + i}>
+          <AccordionTrigger>{faq.q}</AccordionTrigger>
+          <AccordionContent>{faq.a}</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Accordion</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={accordionSource} />
+  </div>
+</details>

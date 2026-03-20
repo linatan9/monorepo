@@ -1,0 +1,122 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as ScrollAreaStories from "./scroll-area.stories";
+import scrollAreaSource from "../../../../../packages/ui/src/components/scroll-area.tsx?raw";
+
+<Meta of={ScrollAreaStories} />
+
+<Title />
+<Subtitle>
+  A scrollable container with a custom, consistently styled scrollbar across
+  browsers.
+</Subtitle>
+
+<Description>
+  Use <code>ScrollArea</code> when you need a fixed-height container that
+  scrolls its content— transaction lists, notification feeds, sidebar
+  navigation, or horizontal carousels. It replaces the native scrollbar with a
+  styled one that matches your design tokens.
+</Description>
+
+<Canvas of={ScrollAreaStories.Basic} />
+
+## Installation
+
+```tsx
+import { ScrollArea } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Vertical scroll
+<ScrollArea className="h-64 rounded-md border">
+  <div className="p-4">
+    {items.map((item) => <div key={item.id}>{item.label}</div>)}
+  </div>
+</ScrollArea>
+
+// Horizontal scroll
+<ScrollArea className="w-72 whitespace-nowrap rounded-md border">
+  <div className="flex gap-3 p-3">
+    {cards.map((card) => <div key={card.id} className="flex-none w-40">…</div>)}
+  </div>
+</ScrollArea>
+```
+
+## Quick start
+
+<Canvas of={ScrollAreaStories.Basic} />
+
+## How it works
+
+- <code>ScrollArea</code> wraps Radix <code>ScrollAreaRoot</code>,
+  <code>ScrollAreaViewport</code>, and <code>ScrollAreaScrollbar</code>.
+- Set a fixed <code>h-\*</code> on the <code>ScrollArea</code> to constrain vertical height.
+- For horizontal scroll, add <code>whitespace-nowrap</code> to the inner container and use a fixed <code>w-\*</code> on the <code>ScrollArea</code>.
+- The custom scrollbar appears on hover and is hidden when not scrolling (matching native OS behaviour).
+
+## Accessibility
+
+- Keyboard navigation works via normal Tab/Arrow key interaction with focusable children.
+- Add <code>aria-label</code> to describe the scrollable region (e.g., <code>aria-label="Transaction history"</code>).
+
+## Recipe: transaction history panel
+
+<Source
+  language="tsx"
+  code={`import { Badge, ScrollArea, Separator } from "@origen-kit/ui"
+
+export function TransactionHistoryPanel({ transactions }: { transactions: Transaction[] }) {
+  return (
+    <ScrollArea className="h-80 rounded-md border" aria-label="Transaction history">
+      <div className="p-3 space-y-0">
+        {transactions.map((t, i) => (
+          <div key={t.id}>
+            <div className="flex items-center justify-between px-1 py-3">
+              <div>
+                <p className="text-sm font-medium">{t.description}</p>
+                <p className="text-xs text-muted-foreground">{t.date}</p>
+              </div>
+              <div className="text-right space-y-1">
+                <p className="text-sm font-medium tabular-nums">{t.amount}</p>
+                <Badge variant={t.status === "Completed" ? "secondary" : "outline"}>
+                  {t.status}
+                </Badge>
+              </div>
+            </div>
+            {i < transactions.length - 1 && <Separator />}
+          </div>
+        ))}
+      </div>
+    </ScrollArea>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>ScrollArea</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={scrollAreaSource} />
+  </div>
+</details>

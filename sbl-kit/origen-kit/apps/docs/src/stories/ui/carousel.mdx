@@ -1,0 +1,115 @@
+import {
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as CarouselStories from "./carousel.stories";
+import carouselSource from "../../../../../packages/ui/src/components/carousel.tsx?raw";
+
+<Meta of={CarouselStories} />
+
+<Title />
+<Subtitle>
+  Accessible, touch-friendly carousel built on <code>embla-carousel-react</code>
+  .
+</Subtitle>
+
+<Description>
+  Use <code>Carousel</code> when you need a horizontally (or vertically)
+  scrollable set of slides with keyboard support and optional imperative control
+  via the Embla API.
+</Description>
+
+## Quick start
+
+<Primary />
+
+## How it works
+
+- **Layout**: <code>CarouselContent</code> is the track, <code>CarouselItem</code> is a slide.
+- **Navigation**: <code>CarouselPrevious</code>/<code>CarouselNext</code> are optional controls that disable when you can’t scroll further.
+- **API access**: pass <code>setApi</code> to capture Embla’s API (e.g., current index, snap list, programmatic scroll).
+
+## Accessibility & keyboard
+
+- The root has <code>role="region"</code> and <code>aria-roledescription="carousel"</code>.
+- Arrow key handling is enabled on the carousel root (left/right). If you nest carousels, ensure focus targets are unambiguous.
+- If your slides contain interactive controls, ensure they’re reachable via tab order inside each slide.
+
+## Recipes
+
+### Controlled indicator (using <code>setApi</code>)
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import type { UseEmblaCarouselType } from "embla-carousel-react"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@origen-kit/ui"
+
+export function CarouselWithIndicator() {
+  type CarouselApi = UseEmblaCarouselType[1]
+  const [api, setApi] = React.useState<CarouselApi>(undefined)
+  const [index, setIndex] = React.useState(0)
+  const [count, setCount] = React.useState(0)
+
+React.useEffect(() => {
+if (!api) return
+setCount(api.scrollSnapList().length)
+setIndex(api.selectedScrollSnap())
+api.on("select", () => setIndex(api.selectedScrollSnap()))
+}, [api])
+
+return (
+
+<div className="max-w-md">
+<div className="mb-2 text-sm text-muted-foreground">
+Slide <span className="font-medium text-foreground">{index + 1}</span> of{" "}
+<span className="font-medium text-foreground">{count || "—"}</span>
+</div>
+<Carousel setApi={setApi}>
+<CarouselContent>
+{Array.from({ length: 6 }).map((\_, i) => (
+<CarouselItem key={i}>
+<div className="flex h-40 items-center justify-center rounded-lg border bg-muted text-2xl font-semibold">
+{i + 1}
+</div>
+</CarouselItem>
+))}
+</CarouselContent>
+<CarouselPrevious />
+<CarouselNext />
+</Carousel>
+</div>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Carousel</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={carouselSource} />
+  </div>
+</details>

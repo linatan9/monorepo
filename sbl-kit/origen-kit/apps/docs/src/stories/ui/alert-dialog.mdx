@@ -1,0 +1,156 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as AlertDialogStories from "./alert-dialog.stories";
+import alertDialogSource from "../../../../../packages/ui/src/components/alert-dialog.tsx?raw";
+
+<Meta of={AlertDialogStories} />
+
+<Title />
+<Subtitle>
+  A blocking confirmation dialog that requires explicit user action before
+  proceeding.
+</Subtitle>
+
+<Description>
+  Use <code>AlertDialog</code> for irreversible or high-stakes actions—account
+  deletion, transfer cancellation, removing a saved payee. Unlike{" "}
+  <code>Dialog</code>, it cannot be dismissed by clicking outside; the user must
+  explicitly confirm or cancel. This friction is intentional.
+</Description>
+
+<Canvas of={AlertDialogStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="destructive">Delete account</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete account?</AlertDialogTitle>
+      <AlertDialogDescription>
+        This action cannot be undone.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Delete</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## Quick start
+
+<Canvas of={AlertDialogStories.Basic} />
+
+## How it works
+
+- <code>AlertDialogTrigger</code> opens the dialog. Use <code>asChild</code> to
+  forward onto your own button.
+- <code>AlertDialogContent</code> is the modal panel. It cannot be dismissed by
+  clicking outside or pressing Escape.
+- <code>AlertDialogHeader</code> wraps the title and description.
+- <code>AlertDialogAction</code> is the confirm button—style it with
+  <code>variant="destructive"</code> for dangerous actions.
+- <code>AlertDialogCancel</code> closes the dialog without taking action.
+- For programmatic control, omit <code>AlertDialogTrigger</code> and drive <code>open</code> / <code>onOpenChange</code> from state.
+
+## Accessibility
+
+- The dialog traps focus and prevents interaction with the rest of the page until dismissed.
+- <code>AlertDialogTitle</code> is announced when the dialog opens.
+- Keyboard: <kbd>Tab</kbd> cycles between Cancel and Action; there is no Escape dismissal—this is intentional to prevent accidental closures on destructive dialogs.
+
+## Recipe: cancel pending transfer
+
+<Source
+  language="tsx"
+  code={`import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@origen-kit/ui"
+
+export function CancelTransferButton({ transfer }: { transfer: Transfer }) {
+  async function handleCancel() {
+    await api.cancelTransfer(transfer.id)
+  }
+
+return (
+
+<AlertDialog>
+<AlertDialogTrigger asChild>
+<Button variant="outline" size="sm">Cancel</Button>
+</AlertDialogTrigger>
+<AlertDialogContent>
+<AlertDialogHeader>
+<AlertDialogTitle>Cancel this transfer?</AlertDialogTitle>
+<AlertDialogDescription>
+The transfer of {transfer.amount} to {transfer.recipient} has not been sent yet.
+Cancelling will return the funds to your account immediately.
+</AlertDialogDescription>
+</AlertDialogHeader>
+<AlertDialogFooter>
+<AlertDialogCancel>Keep transfer</AlertDialogCancel>
+<AlertDialogAction onClick={handleCancel}>
+Yes, cancel it
+</AlertDialogAction>
+</AlertDialogFooter>
+</AlertDialogContent>
+</AlertDialog>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>AlertDialog</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={alertDialogSource} />
+  </div>
+</details>

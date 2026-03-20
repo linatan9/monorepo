@@ -1,0 +1,126 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as TooltipStories from "./tooltip.stories";
+import tooltipSource from "../../../../../packages/ui/src/components/tooltip.tsx?raw";
+
+<Meta of={TooltipStories} />
+
+<Title />
+<Subtitle>A hover/focus popup label built on Radix UI Tooltip.</Subtitle>
+
+<Description>
+  Use <code>Tooltip</code> for short supplemental labels that appear on hover or
+  focus—field hints, icon button labels, and truncated text previews. Do not put
+  critical information in a tooltip; it is not visible on touch devices. Always
+  include <code>TooltipProvider</code> at app root.
+</Description>
+
+<Canvas of={TooltipStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Place TooltipProvider once at app root (or wrap the story provider)
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="ghost" size="icon" aria-label="Download">
+        <Download className="h-4 w-4" />
+      </Button>
+    </TooltipTrigger>
+    <TooltipContent>Download statement</TooltipContent>
+  </Tooltip>
+</TooltipProvider>
+```
+
+## Quick start
+
+<Canvas of={TooltipStories.Basic} />
+
+## How it works
+
+- <code>TooltipProvider</code> configures shared behavior (delay, skip delay)
+  for all child tooltips.
+- <code>Tooltip</code> is the root for one tooltip instance.
+- <code>TooltipTrigger</code> is the element that triggers the tooltip. Use
+  <code>asChild</code> to forward onto your own button.
+- <code>TooltipContent</code> is the floating label. Use the <code>side</code>
+  prop to control placement.
+
+## Accessibility
+
+- Tooltip content is announced by screen readers when the trigger gains focus.
+- Icon-only buttons should have both a tooltip (<code>TooltipContent</code>) and an <code>aria-label</code> for screen readers that do not wait for the tooltip delay.
+- Never put required instructions or error messages in a tooltip—they are not accessible on touch or for users who navigate with a keyboard quickly.
+
+## Recipe: icon toolbar
+
+<Source
+  language="tsx"
+  code={`import { Download, Filter, RefreshCw } from "lucide-react"
+import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@origen-kit/ui"
+
+const actions = [
+{ icon: RefreshCw, label: "Refresh" },
+{ icon: Filter, label: "Filter transactions" },
+{ icon: Download, label: "Download statement" },
+]
+
+export function TransactionToolbar() {
+  return (
+    <TooltipProvider>
+      <div className="flex items-center gap-1">
+        {actions.map(({ icon: Icon, label }) => (
+          <Tooltip key={label}>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label={label}>
+                <Icon className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{label}</TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+    </TooltipProvider>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Tooltip</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={tooltipSource} />
+  </div>
+</details>

@@ -1,0 +1,128 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as TabsStories from "./tabs.stories";
+import tabsSource from "../../../../../packages/ui/src/components/tabs.tsx?raw";
+
+<Meta of={TabsStories} />
+
+<Title />
+<Subtitle>
+  Tabbed navigation built on Radix UI Tabs with full keyboard support.
+</Subtitle>
+
+<Description>
+  Use <code>Tabs</code> to organize related content into switchable panels
+  without a page navigation. Common fintech use cases: account overview /
+  transactions / settings, filter views (active / pending / archived), and
+  multi-step wizards with numbered steps.
+</Description>
+
+<Canvas of={TabsStories.Basic} />
+
+## Installation
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Uncontrolled — Radix manages the active tab
+<Tabs defaultValue="overview">
+  <TabsList>
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="transactions">Transactions</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">…overview content…</TabsContent>
+  <TabsContent value="transactions">…transactions content…</TabsContent>
+</Tabs>
+
+// Controlled — drive from external state (URL, wizard step)
+const [tab, setTab] = React.useState("overview")
+
+<Tabs value={tab} onValueChange={setTab}>
+  …
+</Tabs>
+```
+
+## Quick start
+
+<Canvas of={TabsStories.Basic} />
+
+## How it works
+
+- <code>Tabs</code> is the root. Set <code>defaultValue</code> (uncontrolled) or
+  <code>value</code>/<code>onValueChange</code> (controlled).
+- <code>TabsList</code> is the tab strip. It uses <code>role="tablist"</code>.
+- <code>TabsTrigger</code> is a single tab button. Add <code>disabled</code> to
+  prevent activation.
+- <code>TabsContent</code> is the panel for a given tab. It is hidden (not
+  unmounted) when inactive.
+
+## Accessibility
+
+- Keyboard: Arrow keys move focus between tabs; <kbd>Space</kbd>/<kbd>Enter</kbd> activates the focused tab.
+- Each trigger has <code>role="tab"</code> and each panel has <code>role="tabpanel"</code>.
+- Disabled tabs have <code>aria-disabled="true"</code> and are skipped during keyboard navigation.
+
+## Recipe: account settings page
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@origen-kit/ui"
+
+export function AccountSettingsTabs() {
+  return (
+    <Tabs defaultValue="profile" className="w-full max-w-2xl">
+      <TabsList>
+        <TabsTrigger value="profile">Profile</TabsTrigger>
+        <TabsTrigger value="security">Security</TabsTrigger>
+        <TabsTrigger value="notifications">Notifications</TabsTrigger>
+        <TabsTrigger value="billing">Billing</TabsTrigger>
+      </TabsList>
+      <TabsContent value="profile" className="mt-6">
+        {/* ProfileForm */}
+      </TabsContent>
+      <TabsContent value="security" className="mt-6">
+        {/* SecuritySettings */}
+      </TabsContent>
+      <TabsContent value="notifications" className="mt-6">
+        {/* NotificationPreferences */}
+      </TabsContent>
+      <TabsContent value="billing" className="mt-6">
+        {/* BillingDetails */}
+      </TabsContent>
+    </Tabs>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Tabs</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={tabsSource} />
+  </div>
+</details>

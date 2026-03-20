@@ -1,0 +1,119 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as AspectRatioStories from "./aspect-ratio.stories";
+import aspectRatioSource from "../../../../../packages/ui/src/components/aspect-ratio.tsx?raw";
+
+<Meta of={AspectRatioStories} />
+
+<Title />
+<Subtitle>
+  Constrains its child to a fixed aspect ratio, built on Radix UI AspectRatio.
+</Subtitle>
+
+<Description>
+  Use <code>AspectRatio</code> for images, videos, maps, and media embeds that
+  must maintain a consistent ratio regardless of container width—bank card
+  previews, document thumbnails, chart containers, and hero images.
+</Description>
+
+<Canvas of={AspectRatioStories.Basic} />
+
+## Installation
+
+```tsx
+import { AspectRatio } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// 16:9 video thumbnail
+<div className="max-w-sm">
+  <AspectRatio ratio={16 / 9}>
+    <img src={thumbnail} alt="Statement preview" className="h-full w-full object-cover rounded-md" />
+  </AspectRatio>
+</div>
+
+// Square avatar / card
+<AspectRatio ratio={1}>
+  <img src={cardImage} alt="Card art" className="h-full w-full object-cover" />
+</AspectRatio>
+```
+
+## Quick start
+
+<Canvas of={AspectRatioStories.Basic} />
+
+## How it works
+
+- <code>AspectRatio</code> wraps its child in a <code>div</code> with a
+  <code>padding-bottom</code> trick to enforce the ratio.
+- <code>ratio</code> is a number (width / height). Pass fractions:
+  <code>16/9</code>, <code>4/3</code>, <code>1</code>, <code>3/4</code>.
+- The child must be positioned absolutely (<code>absolute inset-0</code>) or sized to fill (<code>h-full w-full</code>).
+- Control the width of the container—the height will follow.
+
+## Common ratios
+
+| Ratio  | Use case                                |
+| ------ | --------------------------------------- |
+| `16/9` | Video, hero banners, statement previews |
+| `4/3`  | Legacy media, document cards            |
+| `1`    | Avatar, square card art                 |
+| `3/4`  | Portrait photos                         |
+| `21/9` | Cinematic, wide headers                 |
+
+## Accessibility
+
+- The <code>AspectRatio</code> wrapper is purely presentational. Place accessible content (alt text, labels) on the child element.
+- For <code>img</code> children, always set a meaningful <code>alt</code>.
+
+## Recipe: bank card preview
+
+<Source
+  language="tsx"
+  code={`import { AspectRatio } from "@origen-kit/ui"
+
+export function BankCardPreview({ card }: { card: Card }) {
+  return (
+    <div className="max-w-xs">
+      <AspectRatio ratio={85.6 / 53.98}>
+        <div className="h-full w-full rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 p-5 flex flex-col justify-between text-white shadow-lg">
+          <div className="text-xs font-medium opacity-60">{card.bank}</div>
+          <div>
+            <p className="font-mono text-sm tracking-widest">•••• •••• •••• {card.last4}</p>
+            <p className="text-xs opacity-70 mt-1">{card.holder}</p>
+          </div>
+        </div>
+      </AspectRatio>
+    </div>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>AspectRatio</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={aspectRatioSource} />
+  </div>
+</details>

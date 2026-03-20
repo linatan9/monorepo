@@ -1,0 +1,125 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as ProgressStories from "./progress.stories";
+import progressSource from "../../../../../packages/ui/src/components/progress.tsx?raw";
+
+<Meta of={ProgressStories} />
+
+<Title />
+<Subtitle>
+  A linear progress bar built on Radix UI Progress for uploads, onboarding
+  steps, and loading states.
+</Subtitle>
+
+<Description>
+  Use <code>Progress</code> to communicate completion of a quantified task—file
+  uploads, onboarding checklists, multi-step verification flows, and data
+  loading. For indeterminate loading (unknown duration), omit the{" "}
+  <code>value</code> prop. For step-based flows with labels, combine multiple
+  bars with text indicators.
+</Description>
+
+<Canvas of={ProgressStories.Basic} />
+
+## Installation
+
+```tsx
+import { Progress } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Determinate (0–100)
+<Progress value={75} />
+
+// Indeterminate (unknown duration)
+<Progress />
+```
+
+## Quick start
+
+<Canvas of={ProgressStories.Basic} />
+
+## How it works
+
+- <code>Progress</code> renders a Radix <code>ProgressRoot</code> +
+  <code>ProgressIndicator</code> with CSS transform animation.
+- The <code>value</code> prop accepts a number 0–100. Omit it (or pass <code>undefined</code>) for indeterminate mode.
+- The indicator width is driven by <code>transform: translateX(-(100 - value)%)</code>, making it animatable via CSS transitions.
+- Use <code>aria-label</code> or a visible label nearby to describe what is being measured.
+
+## Accessibility
+
+- Radix sets <code>role="progressbar"</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code>, and <code>aria-valuenow</code> automatically.
+- Add <code>aria-label</code> on <code>Progress</code> to describe the task: <code>aria-label="Uploading statement PDF"</code>.
+- Pair with a visible percentage or step label so users don't have to rely on the bar width alone.
+
+## Recipe: document upload progress
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { Progress } from "@origen-kit/ui"
+
+export function DocumentUpload() {
+  const [progress, setProgress] = React.useState(0)
+  const [status, setStatus] = React.useState<"idle" | "uploading" | "done">("idle")
+
+async function upload(file: File) {
+setStatus("uploading")
+setProgress(0)
+
+    await uploadFileWithProgress(file, (pct) => setProgress(pct))
+
+    setProgress(100)
+    setStatus("done")
+
+}
+
+return (
+
+<div className="space-y-2">
+{status !== "idle" && (
+<>
+<Progress value={progress} aria-label="Uploading document" />
+<p className="text-sm text-muted-foreground">
+{status === "done" ? "Upload complete" : "Uploading… " + progress + "%"}
+</p>
+</>
+)}
+<input
+type="file"
+onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])}
+/>
+</div>
+)
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Progress</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={progressSource} />
+  </div>
+</details>

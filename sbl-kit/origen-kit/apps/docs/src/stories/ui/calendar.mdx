@@ -1,0 +1,165 @@
+import {
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as CalendarStories from "./calendar.stories";
+import calendarSource from "../../../../../packages/ui/src/components/calendar.tsx?raw";
+
+<Meta of={CalendarStories} />
+
+<Title />
+<Subtitle>
+  Token-styled calendar primitive built on <code>react-day-picker</code>.
+</Subtitle>
+
+<Description>
+  The <code>Calendar</code> component is a **UI primitive**: it renders a month
+  grid with keyboard navigation, focus management, and selection modes
+  (single/range/multiple) via
+  <code>react-day-picker</code>. In product code, you typically compose it into
+  a **DatePicker** (e.g. inside a <code>Popover</code>), rather than placing it
+  inline.
+</Description>
+
+## Quick start
+
+<Primary />
+
+## How it works
+
+- **Selection**: driven by <code>mode</code> (<code>"single"</code>, <code>"range"</code>, <code>"multiple"</code>) and the corresponding <code>selected</code> + <code>onSelect</code> props.
+- **Navigation**: month navigation buttons are rendered by DayPicker; the chevron icons are overridden by this design system.
+- **Styling**: uses design tokens (Tailwind + CSS variables) and DayPicker v9 <code>classNames</code> keys (e.g. <code>month_caption</code>, <code>day_button</code>, <code>selected</code>).
+
+## Accessibility & keyboard
+
+DayPicker provides the core behavior. When composing the Calendar into a DatePicker, ensure:
+
+- **Trigger is focusable** (button/input) and opens the popover via keyboard.
+- **Popover traps focus appropriately** when open (Radix Popover/Dialog patterns).
+- **Labels**: your field/trigger should have a visible label and/or <code>aria-label</code>.
+
+## Recommended recipes
+
+### Single-date (controlled)
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { Calendar } from "@origen-kit/ui"
+
+export function SingleDate() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date())
+
+return (
+
+<Calendar
+      mode="single"
+      selected={date}
+      onSelect={setDate}
+      showOutsideDays
+      className="rounded-lg border bg-card"
+    />
+)
+}`}
+/>
+
+### Date range (two months)
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import type { DateRange } from "react-day-picker"
+import { Calendar } from "@origen-kit/ui"
+
+export function DateRangePicker() {
+  const [range, setRange] = React.useState<DateRange | undefined>()
+
+return (
+
+<Calendar
+      mode="range"
+      selected={range}
+      onSelect={setRange}
+      numberOfMonths={2}
+      showOutsideDays
+      className="rounded-lg border bg-card"
+    />
+)
+}`}
+/>
+
+### Date picker (composed with Popover)
+
+This is the most common “real app” usage. The Calendar stays pure; the Popover controls open state.
+
+<Source
+  language="tsx"
+  code={`import * as React from "react"
+import { Button, Calendar, Popover, PopoverContent, PopoverTrigger } from "@origen-kit/ui"
+
+export function DateField() {
+  const [date, setDate] = React.useState<Date | undefined>()
+
+return (
+
+<Popover>
+<PopoverTrigger asChild>
+<Button variant="outline">
+{date ? date.toLocaleDateString() : "Pick a date"}
+</Button>
+</PopoverTrigger>
+<PopoverContent className="w-auto p-0" align="start">
+<Calendar
+          mode="single"
+          selected={date}
+          onSelect={setDate}
+          showOutsideDays
+          className="rounded-lg"
+        />
+</PopoverContent>
+</Popover>
+)
+}`}
+/>
+
+## Timezone guidance
+
+JavaScript <code>Date</code> is timezone-sensitive. In financial apps, the “same date” can shift if you:
+
+- serialize to ISO without controlling timezone, or
+- interpret server UTC dates as local dates.
+
+Guidelines:
+
+- Prefer storing **instants** as UTC (timestamps) and **displaying** in user locale.
+- Prefer storing **date-only values** explicitly (e.g. <code>YYYY-MM-DD</code>) when time is irrelevant.
+- If you notice “off by one day” selection behavior, audit where conversions happen (server ↔ client).
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+This UI kit generally **does not** inline full implementation in docs, but we provide it here as an
+expandable reference for maintainers.
+
+<details>
+  <summary>
+    View full source for <code>Calendar</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={calendarSource} />
+  </div>
+</details>

@@ -1,0 +1,134 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as InputStories from "./input.stories";
+import inputSource from "../../../../../packages/ui/src/components/input.tsx?raw";
+
+<Meta of={InputStories} />
+
+<Title />
+<Subtitle>
+  A styled native <code>&lt;input&gt;</code> that extends all HTML input
+  attributes.
+</Subtitle>
+
+<Description>
+  Use <code>Input</code> for single-line text entry. It pairs with{" "}
+  <code>Label</code> for visible labeling and with <code>FormField</code>/
+  <code>FormControl</code> for react-hook-form integration including error
+  messages. For multi-line entry use <code>Textarea</code>.
+</Description>
+
+<Canvas of={InputStories.Default} />
+
+## Installation
+
+```tsx
+import { Input } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+import { Input } from "@origen-kit/ui"
+
+// Basic
+<Input placeholder="Search transactions…" />
+
+// With label (accessible)
+<div className="grid gap-1.5">
+  <label htmlFor="amount">Amount</label>
+  <Input id="amount" type="number" placeholder="0.00" />
+</div>
+
+// Error state
+<Input
+  aria-invalid="true"
+  className="border-destructive focus-visible:ring-destructive"
+/>
+```
+
+## Quick start
+
+<Canvas of={InputStories.Default} />
+
+## Input types
+
+<code>Input</code> renders a native <code>&lt;input&gt;</code> and accepts all
+HTML input types:
+<code>text</code>, <code>email</code>, <code>password</code>,<code>number</code>
+, <code>search</code>,<code>tel</code>, <code>url</code>, and
+<code>file</code>. The component styling adjusts for file inputs automatically.
+
+## States
+
+- **Default** — neutral border, transitions to ring on focus.
+- **Disabled** — reduced opacity, `cursor-not-allowed`, pointer events removed.
+- **Read-only** — no focus ring change; content is not editable.
+- **Error** — apply `border-destructive focus-visible:ring-destructive` and set `aria-invalid="true"`.
+  For form-bound error messages use `FormMessage` instead.
+
+## Accessibility
+
+- Always associate a visible `<label>` via `htmlFor`/`id`, or use `aria-label` / `aria-labelledby`.
+- For error messages, set `aria-invalid="true"` and `aria-describedby` pointing to the error element.
+- Use `FormField` + `FormControl` to wire these attributes automatically when using react-hook-form.
+
+## Recipe: amount field
+
+<Source
+  language="tsx"
+  code={`import { Input, Label } from "@origen-kit/ui"
+
+export function AmountField({ error }: { error?: string }) {
+  return (
+    <div className="grid gap-1.5">
+      <Label htmlFor="amount">Transfer amount</Label>
+      <Input
+        id="amount"
+        type="number"
+        placeholder="0.00"
+        aria-invalid={!!error}
+        aria-describedby={error ? "amount-error" : undefined}
+        className={
+          error
+            ? "border-destructive focus-visible:ring-destructive"
+            : undefined
+        }
+      />
+      {error && (
+        <p id="amount-error" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Input</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={inputSource} />
+  </div>
+</details>

@@ -1,0 +1,7 @@
+{
+  "tenantId": "tenant1",
+  "tenantName": "Demo Bank",
+  "theme": "bank",
+  "allowedAppIds": ["borrower", "underwriter"],
+  "defaultAppId": "borrower"
+}

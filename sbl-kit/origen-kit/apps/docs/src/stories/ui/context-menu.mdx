@@ -1,0 +1,142 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as ContextMenuStories from "./context-menu.stories";
+import contextMenuSource from "../../../../../packages/ui/src/components/context-menu.tsx?raw";
+
+<Meta of={ContextMenuStories} />
+
+<Title />
+<Subtitle>
+  A right-click context menu for row-level and item-level actions, built on
+  Radix UI ContextMenu.
+</Subtitle>
+
+<Description>
+  Use <code>ContextMenu</code> for secondary actions on a table row, list item,
+  or interactive surface—copy a reference, add a memo, cancel a transfer. It
+  surfaces actions that would clutter the primary UI if always visible.
+</Description>
+
+<Canvas of={ContextMenuStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<ContextMenu>
+  <ContextMenuTrigger asChild>
+    <div className="rounded-md border p-4">Right-click me</div>
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>View details</ContextMenuItem>
+    <ContextMenuItem>Copy reference</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem className="text-destructive">
+      Cancel transfer
+    </ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## Quick start
+
+<Canvas of={ContextMenuStories.Basic} />
+
+## How it works
+
+- <code>ContextMenuTrigger</code> is the area that listens for right-click (or
+  long-press on mobile). Use <code>asChild</code> to forward onto your own
+  element.
+- <code>ContextMenuContent</code> is the floating menu panel.
+- <code>ContextMenuItem</code> is a clickable action. Pass <code>onSelect</code>
+  or <code>onClick</code>.
+- <code>ContextMenuSeparator</code> divides action groups.
+- Also available: <code>ContextMenuCheckboxItem</code>, <code>ContextMenuRadioGroup</code>, <code>ContextMenuSub</code>.
+
+## Accessibility
+
+- The menu opens at the cursor position and traps focus inside.
+- Keyboard: <kbd>Arrow Up/Down</kbd> navigates items; <kbd>Enter</kbd> activates; <kbd>Escape</kbd> closes.
+- Destructive items should have a distinct color and be placed at the bottom, separated by a <code>ContextMenuSeparator</code>.
+
+## Recipe: transaction row context menu
+
+<Source
+  language="tsx"
+  code={`import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from "@origen-kit/ui"
+import { Copy, ExternalLink, Pencil, Trash2 } from "lucide-react"
+
+export function TransactionTableRow({ row }: { row: Transaction }) {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger asChild>
+        <tr className="border-b hover:bg-muted/50 cursor-context-menu">
+          <td className="p-3 text-sm font-medium">{row.description}</td>
+          <td className="p-3 text-sm text-muted-foreground">{row.date}</td>
+          <td className="p-3 text-sm text-right tabular-nums font-medium">{row.amount}</td>
+        </tr>
+      </ContextMenuTrigger>
+      <ContextMenuContent className="w-48">
+        <ContextMenuItem onSelect={() => openDetail(row.id)}>
+          <ExternalLink className="mr-2 h-4 w-4" />View details
+        </ContextMenuItem>
+        <ContextMenuItem onSelect={() => navigator.clipboard.writeText(row.id)}>
+          <Copy className="mr-2 h-4 w-4" />Copy reference
+        </ContextMenuItem>
+        <ContextMenuSeparator />
+        <ContextMenuItem onSelect={() => openMemoEditor(row.id)}>
+          <Pencil className="mr-2 h-4 w-4" />Add memo
+        </ContextMenuItem>
+        <ContextMenuSeparator />
+        <ContextMenuItem className="text-destructive" onSelect={() => cancelTransfer(row.id)}>
+          <Trash2 className="mr-2 h-4 w-4" />Cancel transfer
+        </ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>ContextMenu</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={contextMenuSource} />
+  </div>
+</details>

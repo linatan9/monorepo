@@ -1,0 +1,147 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as MenubarStories from "./menubar.stories";
+import menubarSource from "../../../../../packages/ui/src/components/menubar.tsx?raw";
+
+<Meta of={MenubarStories} />
+
+<Title />
+<Subtitle>
+  A horizontal application-style menu bar built on Radix UI Menubar.
+</Subtitle>
+
+<Description>
+  Use <code>Menubar</code> for desktop-style toolbars where actions are
+  organized into labeled dropdown menus—report builders, data grid toolbars, and
+  admin panels with File / Edit / View patterns. For app-level navigation use{" "}
+  <code>NavigationMenu</code> instead.
+</Description>
+
+<Canvas of={MenubarStories.Basic} />
+
+## Installation
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        Export CSV <MenubarShortcut>⌘E</MenubarShortcut>
+      </MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem>
+        Print <MenubarShortcut>⌘P</MenubarShortcut>
+      </MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+## Quick start
+
+<Canvas of={MenubarStories.Basic} />
+
+## How it works
+
+- <code>Menubar</code> is the root container—renders as a horizontal bar.
+- <code>MenubarMenu</code> wraps one menu (trigger + content).
+- <code>MenubarTrigger</code> is the label in the bar that opens the dropdown.
+- <code>MenubarContent</code> is the dropdown panel.
+- <code>MenubarItem</code> is a clickable action. Pass an <code>onClick</code>
+  handler.
+- <code>MenubarSeparator</code> adds a visual divider between groups.
+- <code>MenubarShortcut</code> renders a keyboard shortcut label on the right
+  side of an item.
+
+## Accessibility
+
+- Arrow keys navigate between top-level triggers and within open menus.
+- <kbd>Escape</kbd> closes the open menu; <kbd>Tab</kbd> moves focus out.
+- <code>MenubarItem</code> with <code>disabled</code> is announced as
+  unavailable.
+
+## Recipe: report toolbar
+
+<Source
+  language="tsx"
+  code={`import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@origen-kit/ui"
+
+export function ReportToolbar() {
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem onSelect={() => exportCSV()}>
+            Export CSV <MenubarShortcut>⌘E</MenubarShortcut>
+          </MenubarItem>
+          <MenubarItem onSelect={() => exportPDF()}>
+            Export PDF
+          </MenubarItem>
+          <MenubarSeparator />
+          <MenubarItem onSelect={() => print()}>
+            Print <MenubarShortcut>⌘P</MenubarShortcut>
+          </MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>View</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Show columns</MenubarItem>
+          <MenubarItem>Hide pending</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Menubar</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={menubarSource} />
+  </div>
+</details>

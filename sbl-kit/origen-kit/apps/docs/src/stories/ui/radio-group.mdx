@@ -1,0 +1,132 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as RadioGroupStories from "./radio-group.stories";
+import radioGroupSource from "../../../../../packages/ui/src/components/radio-group.tsx?raw";
+
+<Meta of={RadioGroupStories} />
+
+<Title />
+<Subtitle>
+  A set of mutually exclusive options built on Radix UI Radio Group.
+</Subtitle>
+
+<Description>
+  Use <code>RadioGroup</code> when the user must choose exactly one option from
+  a small set—transfer speed, account type, notification frequency. For large
+  option sets use <code>Select</code>; for independent on/off choices use{" "}
+  <code>Checkbox</code> or <code>Switch</code>. Always pair each
+  <code>RadioGroupItem</code> with a <code>Label</code>.
+</Description>
+
+<Canvas of={RadioGroupStories.Basic} />
+
+## Installation
+
+```tsx
+import { RadioGroup, RadioGroupItem } from "@origen-kit/ui";
+import { Label } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Uncontrolled
+<RadioGroup defaultValue="ach">
+  <div className="flex items-center gap-2">
+    <RadioGroupItem value="ach" id="ach" />
+    <Label htmlFor="ach">ACH transfer</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <RadioGroupItem value="wire" id="wire" />
+    <Label htmlFor="wire">Wire transfer</Label>
+  </div>
+</RadioGroup>
+
+// Controlled
+const [value, setValue] = React.useState("ach")
+<RadioGroup value={value} onValueChange={setValue}>…</RadioGroup>
+```
+
+## Quick start
+
+<Canvas of={RadioGroupStories.Basic} />
+
+## How it works
+
+- <code>RadioGroup</code> is the root. Use <code>defaultValue</code>
+  (uncontrolled) or <code>value</code>/<code>onValueChange</code> (controlled).
+- <code>RadioGroupItem</code> renders a single radio button. Each needs a unique
+  <code>value</code> and an <code>id</code> for label association.
+- Add <code>disabled</code> to <code>RadioGroupItem</code> to prevent selection of a specific option.
+- For vertical layout use <code>className="space-y-2"</code>; for horizontal use <code>className="flex gap-4"</code>.
+
+## Accessibility
+
+- Wrap the group in a <code>fieldset</code> with a <code>legend</code> to give it a name for screen readers.
+- Keyboard: <kbd>Arrow Up/Down</kbd> (vertical) or <kbd>Arrow Left/Right</kbd> (horizontal) moves between options; focus moves and selects simultaneously.
+- Each <code>RadioGroupItem</code> must have a linked <code>Label</code> or <code>aria-label</code>.
+
+## Recipe: transfer speed selector
+
+<Source
+  language="tsx"
+  code={`import { Label, RadioGroup, RadioGroupItem } from "@origen-kit/ui"
+
+const SPEEDS = [
+{ value: "standard", label: "Standard", detail: "ACH · 1–3 business days · Free" },
+{ value: "express", label: "Express", detail: "Wire · Same day by 5 PM ET · $15 fee" },
+{ value: "instant", label: "Instant", detail: "Real-time · Seconds · $2.50 fee" },
+]
+
+export function TransferSpeedSelector({
+  value,
+  onChange,
+}: {
+  value: string
+  onChange: (v: string) => void
+}) {
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium mb-3">Transfer speed</legend>
+      <RadioGroup value={value} onValueChange={onChange} className="space-y-3">
+        {SPEEDS.map((s) => (
+          <div key={s.value} className="flex items-start gap-2">
+            <RadioGroupItem value={s.value} id={s.value} className="mt-0.5" />
+            <div>
+              <Label htmlFor={s.value} className="text-sm font-medium">{s.label}</Label>
+              <p className="text-xs text-muted-foreground">{s.detail}</p>
+            </div>
+          </div>
+        ))}
+      </RadioGroup>
+    </fieldset>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>RadioGroup</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={radioGroupSource} />
+  </div>
+</details>

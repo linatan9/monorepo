@@ -1,0 +1,113 @@
+import {
+  Canvas,
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Controls,
+  Stories,
+  Source,
+} from "@storybook/addon-docs/blocks";
+import * as SeparatorStories from "./separator.stories";
+import separatorSource from "../../../../../packages/ui/src/components/separator.tsx?raw";
+
+<Meta of={SeparatorStories} />
+
+<Title />
+<Subtitle>
+  A visual or semantic divider between sections, built on Radix UI Separator.
+</Subtitle>
+
+<Description>
+  Use <code>Separator</code> to divide distinct sections of content—separating
+  header from body in a card, grouping items in a menu, or creating a visual
+  break in a detail panel. Use
+  <code>orientation="vertical"</code> for inline dividers in toolbars and
+  navbars.
+</Description>
+
+<Canvas of={SeparatorStories.Horizontal} />
+
+## Installation
+
+```tsx
+import { Separator } from "@origen-kit/ui";
+```
+
+## Usage
+
+```tsx
+// Horizontal (default)
+<Separator />
+
+// Vertical
+<div className="flex items-center gap-4 h-8">
+  <span>Dashboard</span>
+  <Separator orientation="vertical" />
+  <span>Transfers</span>
+</div>
+```
+
+## Quick start
+
+<Canvas of={SeparatorStories.Horizontal} />
+
+## How it works
+
+- <code>Separator</code> renders an <code>hr</code> (horizontal) or a
+  <code>div</code> (vertical) with <code>role="separator"</code>.
+- Set <code>decorative</code> to <code>true</code> to suppress the ARIA role when the separator is purely visual and the surrounding content already communicates structure.
+- Default orientation is <code>horizontal</code>.
+- Size the vertical separator with <code>className="h-4"</code> to match your line height.
+
+## Accessibility
+
+- By default, <code>role="separator"</code> is applied, which announces a structural boundary to screen readers.
+- Set <code>decorative</code> when the separator is redundant to surrounding context (e.g., inside an already-labeled menu section).
+
+## Recipe: transfer detail card
+
+<Source
+  language="tsx"
+  code={`import { Separator } from "@origen-kit/ui"
+
+export function TransferDetailCard({ transfer }: { transfer: Transfer }) {
+  return (
+    <div className="rounded-lg border p-4 space-y-3 max-w-sm">
+      <div className="flex justify-between text-sm">
+        <span className="text-muted-foreground">From</span>
+        <span className="font-medium">{transfer.from}</span>
+      </div>
+      <Separator />
+      <div className="flex justify-between text-sm">
+        <span className="text-muted-foreground">To</span>
+        <span className="font-medium">{transfer.to}</span>
+      </div>
+      <Separator />
+      <div className="flex justify-between text-sm">
+        <span className="text-muted-foreground">Amount</span>
+        <span className="font-bold tabular-nums">{transfer.amount}</span>
+      </div>
+    </div>
+  )
+}`}
+/>
+
+## Component API
+
+<Controls />
+
+## More examples
+
+<Stories />
+
+## Implementation (source)
+
+<details>
+  <summary>
+    View full source for <code>Separator</code>
+  </summary>
+  <div style={{ marginTop: 12 }}>
+    <Source language="tsx" code={separatorSource} />
+  </div>
+</details>

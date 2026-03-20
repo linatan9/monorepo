@@ -1,0 +1,365 @@
+:root {
+  /* =========================
+   * Color
+   * ========================= */
+  --background: 210 40% 98%;
+  --foreground: 222.2 47.4% 11.2%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 47.4% 11.2%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 47.4% 11.2%;
+
+  /* Brand */
+  --primary: 243.4 75.4% 58.6%; /* indigo-600 (#4f46e5) */
+  --primary-foreground: 0 0% 100%;
+  --brand-from: 243.4 75.4% 58.6%;
+  --brand-to: 262.1 83.3% 57.8%; /* purple-600 (#7c3aed) */
+
+  /* Semantic accents (examples) */
+  --accent-earned-from: 161.4 93.5% 30.4%; /* emerald-600 (#059669) */
+  --accent-earned-to: 142.1 76.2% 36.3%; /* green-600 (#16a34a) */
+  --accent-earned-border: 152.4 76% 80.4%; /* emerald-200 (#a7f3d0) */
+  --accent-earned-foreground: 162.9 93.5% 24.3%; /* emerald-700 (#047857) */
+
+  --accent-applications-from: 221.2 83.2% 53.3%; /* blue-600 (#2563eb) */
+  --accent-applications-to: var(--brand-from); /* indigo-600 (brand) */
+  --accent-applications-border: 228 96.5% 88.8%; /* indigo-200 (#c7d2fe) */
+  --accent-applications-foreground: 221.2 83.2% 53.3%; /* blue-600 (#2563eb) */
+
+  --accent-conversion-from: var(--brand-to); /* purple-600 (brand) */
+  --accent-conversion-to: var(--brand-from); /* indigo-600 (brand) */
+  --accent-conversion-border: 250.5 95.2% 91.8%; /* purple-200 (#ddd6fe) */
+  --accent-conversion-foreground: var(--brand-to);
+
+  --accent-avatar-from: var(--brand-from);
+  --accent-avatar-to: var(--brand-to);
+
+  /* Community accents (examples) */
+  --accent-community-rankings-from: 20.5 90.2% 48.2%; /* orange-600 (#ea580c) */
+  --accent-community-rankings-to: 32.1 94.6% 43.7%; /* amber-600 (#d97706) */
+  --accent-community-rankings-border: 32.1 97.7% 83.1%; /* orange-200 (#fed7aa) */
+  --accent-community-rankings-foreground: 17.5 88.3% 40.4%; /* orange-700 (#c2410c) */
+
+  --accent-community-benchmarks-from: var(--accent-applications-from);
+  --accent-community-benchmarks-to: var(--accent-applications-to);
+  --accent-community-benchmarks-border: var(--accent-applications-border);
+  --accent-community-benchmarks-foreground: var(
+    --accent-applications-foreground
+  );
+
+  --accent-community-processing-from: var(--accent-earned-from);
+  --accent-community-processing-to: var(--accent-earned-to);
+  --accent-community-processing-border: var(--accent-earned-border);
+  --accent-community-processing-foreground: var(--accent-earned-foreground);
+
+  --accent-community-events-from: var(--accent-conversion-from);
+  --accent-community-events-to: var(--accent-conversion-to);
+  --accent-community-events-border: var(--accent-conversion-border);
+  --accent-community-events-foreground: var(--accent-conversion-foreground);
+
+  /* Application management accents (examples) */
+  --accent-apps-total-from: 215.4 16.3% 46.9%; /* slate-500 (#64748b) */
+  --accent-apps-total-to: 215.3 25% 26.7%; /* slate-700 (#334155) */
+
+  --accent-apps-progress-from: 271.5 81.3% 55.9%; /* purple-600 (#9333ea) */
+  --accent-apps-progress-to: var(--brand-from); /* indigo-600 (#4f46e5) */
+
+  --accent-apps-approved-from: var(
+    --accent-earned-from
+  ); /* emerald-600 (#059669) */
+  --accent-apps-approved-to: var(--accent-earned-to); /* green-600 (#16a34a) */
+
+  --accent-apps-funded-from: var(--brand-from); /* indigo-600 (#4f46e5) */
+  --accent-apps-funded-to: 271.5 81.3% 55.9%; /* purple-600 (#9333ea) */
+
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.3 19.3% 34.5%; /* slate-600 (#475569) */
+
+  --accent: 225.9 100% 96.7%; /* indigo-50 (#eef2ff) */
+  --accent-foreground: 244.5 57.9% 50.6%; /* indigo-700 (#4338ca) */
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 243.4 75.4% 58.6%;
+
+  /* Dashboard metrics accents (examples) */
+  --accent-dashboard-applications-bg: 214.3 31.8% 91.4%; /* blue-50 (#eff6ff) */
+  --accent-dashboard-applications-border: 213.3 96.9% 87.3%; /* blue-200 (#bfdbfe) */
+  --accent-dashboard-applications-text: 221.2 83.2% 53.3%; /* blue-600 (#2563eb) */
+
+  --accent-dashboard-progress-bg: 250 100% 95.9%; /* purple-50 (#faf5ff) */
+  --accent-dashboard-progress-border: 250.5 95.2% 91.8%; /* purple-200 (#ddd6fe) */
+  --accent-dashboard-progress-text: 262.1 83.3% 57.8%; /* purple-600 (#7c3aed) */
+
+  --accent-dashboard-approved-bg: 138.5 76.5% 96.7%; /* emerald-50 (#ecfdf5) */
+  --accent-dashboard-approved-border: var(
+    --accent-earned-border
+  ); /* emerald-200 (#a7f3d0) */
+  --accent-dashboard-approved-text: var(
+    --accent-earned-from
+  ); /* emerald-600 (#059669) */
+
+  --accent-dashboard-funded-bg: 225.9 100% 96.7%; /* indigo-50 (#eef2ff) */
+  --accent-dashboard-funded-border: 228 96.5% 88.8%; /* indigo-200 (#c7d2fe) */
+  --accent-dashboard-funded-text: 243.4 75.4% 58.6%; /* indigo-600 (#4f46e5) */
+
+  --accent-dashboard-commissions-bg: 48 100% 96.1%; /* amber-50 (#fffbeb) */
+  --accent-dashboard-commissions-border: 32.1 97.7% 83.1%; /* amber-200 (#fde68a) */
+  --accent-dashboard-commissions-text: 32.1 94.6% 43.7%; /* amber-600 (#d97706) */
+
+  --accent-dashboard-conversion-bg: var(
+    --accent-dashboard-approved-bg
+  ); /* emerald-50 (#ecfdf5) */
+  --accent-dashboard-conversion-border: var(
+    --accent-earned-border
+  ); /* emerald-200 (#a7f3d0) */
+  --accent-dashboard-conversion-text: var(
+    --accent-earned-from
+  ); /* emerald-600 (#059669) */
+
+  --accent-dashboard-performance-border: var(
+    --accent-earned-border
+  ); /* emerald-200 (#a7f3d0) */
+  --accent-dashboard-performance-foreground: var(
+    --accent-earned-from
+  ); /* emerald-600 (#059669) */
+
+  /* Communications accents (examples) */
+  --accent-comms-unread-bg: var(
+    --accent-dashboard-applications-bg
+  ); /* blue-50 (#eff6ff)  */
+  --accent-comms-unread-border: var(
+    --accent-dashboard-applications-border
+  ); /* blue-200 (#bfdbfe) */
+
+  /* =========================
+   * Radius
+   * ========================= */
+  --radius: 0.75rem;
+
+  /* =========================
+   * Typography
+   * ========================= */
+  --font-family-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  --font-family-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+
+  /* Font sizes (match Tailwind defaults) */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+  --font-size-7xl: 4.5rem;
+  --font-size-8xl: 6rem;
+  --font-size-9xl: 8rem;
+
+  /* Line heights */
+  --line-height-xs: 1rem;
+  --line-height-sm: 1.25rem;
+  --line-height-base: 1.5rem;
+  --line-height-lg: 1.75rem;
+  --line-height-xl: 1.75rem;
+  --line-height-2xl: 2rem;
+  --line-height-3xl: 2.25rem;
+  --line-height-4xl: 2.5rem;
+  --line-height-5xl: 1;
+  --line-height-6xl: 1;
+  --line-height-7xl: 1;
+  --line-height-8xl: 1;
+  --line-height-9xl: 1;
+
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+
+  /* Font weights */
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* =========================
+   * Spacing
+   * ========================= */
+  --space-0: 0px;
+  --space-px: 1px;
+  --space-0_5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1_5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2_5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3_5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-11: 2.75rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
+  --space-36: 9rem;
+  --space-40: 10rem;
+  --space-44: 11rem;
+  --space-48: 12rem;
+  --space-52: 13rem;
+  --space-56: 14rem;
+  --space-60: 15rem;
+  --space-64: 16rem;
+  --space-72: 18rem;
+  --space-80: 20rem;
+  --space-96: 24rem;
+
+  /* =========================
+   * Elevation
+   * ========================= */
+  --shadow-none: 0 0 #0000;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+
+  /* Helpful aliases */
+  --shadow-surface: var(--shadow);
+  --shadow-overlay: var(--shadow-2xl);
+
+  /* =========================
+   * Motion
+   * ========================= */
+  --duration-75: 75ms;
+  --duration-100: 100ms;
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-300: 300ms;
+  --duration-500: 500ms;
+  --duration-700: 700ms;
+  --duration-1000: 1000ms;
+
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  /* =========================
+   * Color
+   * ========================= */
+  --background: 228.6 84% 4.9%;
+  --foreground: 210 40% 98%;
+
+  --card: 217.2 32.6% 17.5%;
+  --card-foreground: 210 40% 98%;
+
+  --popover: 217.2 32.6% 17.5%;
+  --popover-foreground: 210 40% 98%;
+
+  --primary: 234.5 89.5% 73.9%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --brand-from: 234.5 89.5% 73.9%;
+  --brand-to: 258.3 89.5% 66.3%; /* violet-500 (#8b5cf6) */
+
+  /* Semantic accents (examples) */
+  --accent-earned-from: 160.1 84.1% 39.4%; /* emerald-500 (#10b981) */
+  --accent-earned-to: 142.1 70.6% 45.3%; /* green-500 (#22c55e) */
+  --accent-earned-border: 163.1 88.1% 19.8%; /* emerald-800 (#065f46) */
+  --accent-earned-foreground: 160.1 84.1% 39.4%; /* emerald-500 (#10b981) */
+
+  --accent-applications-from: 217.2 91.2% 59.8%; /* blue-500 (#3b82f6) */
+  --accent-applications-border: 243.7 54.5% 41.4%; /* indigo-800 (#3730a3) */
+  --accent-applications-foreground: 217.2 91.2% 59.8%; /* blue-500 (#3b82f6) */
+
+  --accent-conversion-border: 272.9 67.2% 39.4%; /* purple-800 (#6b21a8) */
+
+  /* Community accents (examples) */
+  --accent-community-rankings-from: 20.5 90.2% 48.2%; /* orange-600 (#ea580c) */
+  --accent-community-rankings-to: 37.7 92.1% 50.2%; /* amber-500 (#f59e0b) */
+  --accent-community-rankings-border: 15 79.1% 33.7%; /* orange-800 (#9a3412) */
+  --accent-community-rankings-foreground: 37.7 92.1% 50.2%; /* amber-500 (#f59e0b) */
+
+  --accent-community-benchmarks-from: var(--accent-applications-from);
+  --accent-community-benchmarks-to: var(--accent-applications-to);
+  --accent-community-benchmarks-border: var(--accent-applications-border);
+  --accent-community-benchmarks-foreground: var(
+    --accent-applications-foreground
+  );
+
+  --accent-community-processing-from: var(--accent-earned-from);
+  --accent-community-processing-to: var(--accent-earned-to);
+  --accent-community-processing-border: var(--accent-earned-border);
+  --accent-community-processing-foreground: var(--accent-earned-foreground);
+
+  --accent-community-events-from: var(--accent-conversion-from);
+  --accent-community-events-to: var(--accent-conversion-to);
+  --accent-community-events-border: var(--accent-conversion-border);
+  --accent-community-events-foreground: var(--accent-conversion-foreground);
+
+  /* Application management accents (examples) */
+  --accent-apps-total-from: 215 20.2% 65.1%; /* slate-400 (#94a3b8) */
+  --accent-apps-total-to: 215.4 16.3% 46.9%; /* slate-500 (#64748b) */
+
+  --accent-apps-progress-from: 270 95.2% 75.3%; /* purple-400 (#c084fc) */
+  --accent-apps-progress-to: var(--brand-from);
+
+  --accent-apps-approved-from: var(--accent-earned-from);
+  --accent-apps-approved-to: var(--accent-earned-to);
+
+  --accent-apps-funded-from: var(--brand-from);
+  --accent-apps-funded-to: 270 95.2% 75.3%; /* purple-400 (#c084fc) */
+
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 234.5 89.5% 73.9%;
+
+  /* Keep foundation tokens consistent by default.
+   * (Typography/spacing/motion inherit from :root unless overridden here.) */
+}
